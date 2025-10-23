@@ -11,13 +11,13 @@ C:\Program Files\Unity\Hub\Editor\2022.3.12f1\Editor\Unity.exe
 -name
 AssetImportWorker1
 -projectPath
-C:/Users/janas/My project
+C:/Users/janas/Documents/Uni/Emotional VR
 -logFile
 Logs/AssetImportWorker1.log
 -srvPort
-57512
-Successfully changed project path to: C:/Users/janas/My project
-C:/Users/janas/My project
+59651
+Successfully changed project path to: C:/Users/janas/Documents/Uni/Emotional VR
+C:/Users/janas/Documents/Uni/Emotional VR
 [UnityMemory] Configuration Parameters - Can be set up in boot.config
     "memorysetup-bucket-allocator-granularity=16"
     "memorysetup-bucket-allocator-bucket-count=8"
@@ -49,16 +49,16 @@ C:/Users/janas/My project
     "memorysetup-temp-allocator-size-cloud-worker=32768"
     "memorysetup-temp-allocator-size-gi-baking-worker=262144"
     "memorysetup-temp-allocator-size-gfx=262144"
-Player connection [14348] Host "[IP] 192.168.178.106 [Port] 0 [Flags] 2 [Guid] 1725558167 [EditorId] 1725558167 [Version] 1048832 [Id] WindowsEditor(7,Schlepptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
+Player connection [23116] Host "[IP] 0.0.0.0 [Port] 0 [Flags] 2 [Guid] 131841250 [EditorId] 131841250 [Version] 1048832 [Id] WindowsEditor(7,Schlepptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined multi-casting on [225.0.0.222:54997]...
 
-Player connection [14348] Host "[IP] 192.168.178.106 [Port] 0 [Flags] 2 [Guid] 1725558167 [EditorId] 1725558167 [Version] 1048832 [Id] WindowsEditor(7,Schlepptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
+Player connection [23116] Host "[IP] 0.0.0.0 [Port] 0 [Flags] 2 [Guid] 131841250 [EditorId] 131841250 [Version] 1048832 [Id] WindowsEditor(7,Schlepptop) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" joined alternative multi-casting on [225.0.0.222:34997]...
 
 [Physics::Module] Initialized MultithreadedJobDispatcher with 11 workers.
-Refreshing native plugins compatible for Editor in 6.88 ms, found 3 plugins.
+Refreshing native plugins compatible for Editor in 17.86 ms, found 3 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
 Initialize engine version: 2022.3.12f1 (4fe6e059c7ef)
 [Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/2022.3.12f1/Editor/Data/Resources/UnitySubsystems
-[Subsystems] Discovering subsystems at path C:/Users/janas/My project/Assets
+[Subsystems] Discovering subsystems at path C:/Users/janas/Documents/Uni/Emotional VR/Assets
 GfxDevice: creating device client; threaded=0; jobified=0
 Direct3D:
     Version:  Direct3D 11.0 [level 11.1]
@@ -70,44 +70,44 @@ Initialize mono
 Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/2022.3.12f1/Editor/Data/Managed'
 Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/2022.3.12f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
 Mono config path = 'C:/Program Files/Unity/Hub/Editor/2022.3.12f1/Editor/Data/MonoBleedingEdge/etc'
-Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56092
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56696
 Begin MonoManager ReloadAssembly
 Registering precompiled unity dll's ...
 Register platform support module: C:/Program Files/Unity/Hub/Editor/2022.3.12f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
-Registered in 0.007750 seconds.
-- Loaded All Assemblies, in  0.296 seconds
+Registered in 0.006521 seconds.
+- Loaded All Assemblies, in  0.429 seconds
 Native extension for WindowsStandalone target not found
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.231 seconds
-Domain Reload Profiling: 527ms
-	BeginReloadAssembly (94ms)
+- Finished resetting the current domain, in  0.356 seconds
+Domain Reload Profiling: 783ms
+	BeginReloadAssembly (134ms)
 		ExecutionOrderSort (0ms)
 		DisableScriptedObjects (0ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
 		CreateAndSetChildDomain (1ms)
-	RebuildCommonClasses (29ms)
-	RebuildNativeTypeToScriptingClass (9ms)
-	initialDomainReloadingComplete (52ms)
-	LoadAllAssembliesAndSetupDomain (111ms)
-		LoadAssemblies (93ms)
+	RebuildCommonClasses (37ms)
+	RebuildNativeTypeToScriptingClass (12ms)
+	initialDomainReloadingComplete (66ms)
+	LoadAllAssembliesAndSetupDomain (178ms)
+		LoadAssemblies (131ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (110ms)
-			TypeCache.Refresh (108ms)
-				TypeCache.ScanAssembly (98ms)
-			ScanForSourceGeneratedMonoScriptInfo (0ms)
-			ResolveRequiredComponents (0ms)
-	FinalizeReload (232ms)
+		AnalyzeDomain (176ms)
+			TypeCache.Refresh (174ms)
+				TypeCache.ScanAssembly (160ms)
+			ScanForSourceGeneratedMonoScriptInfo (1ms)
+			ResolveRequiredComponents (1ms)
+	FinalizeReload (357ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (179ms)
+		SetupLoadedEditorAssemblies (269ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (15ms)
-			SetLoadedEditorAssemblies (6ms)
+			InitializePlatformSupportModulesInManaged (12ms)
+			SetLoadedEditorAssemblies (10ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (2ms)
-			ProcessInitializeOnLoadAttributes (113ms)
-			ProcessInitializeOnLoadMethodAttributes (43ms)
+			BeforeProcessingInitializeOnLoad (4ms)
+			ProcessInitializeOnLoadAttributes (178ms)
+			ProcessInitializeOnLoadMethodAttributes (64ms)
 			AfterProcessingInitializeOnLoad (0ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
@@ -115,71 +115,151 @@ Domain Reload Profiling: 527ms
 ========================================================================
 Worker process is ready to serve import requests
 Begin MonoManager ReloadAssembly
-TypeRef ResolutionScope not yet handled (218) for .IMergeView in image C:\Users\janas\My project\Library\ScriptAssemblies\Unity.PlasticSCM.Editor.dll
-Unloading broken assembly Library/ScriptAssemblies/Unity.PlasticSCM.Editor.dll, this assembly can cause crashes in the runtime
-- Loaded All Assemblies, in  0.494 seconds
-Refreshing native plugins compatible for Editor in 4.26 ms, found 3 plugins.
-Could not load signature of Unity.PlasticSCM.Editor.Gluon.UpdateReport.UpdateReportDialog:ShowUpdateReport due to: Could not resolve type with token 0100006b from typeref (expected class 'Codice.Client.BaseCommands.ErrorMessage' in assembly 'unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876') assembly:unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876 type:Codice.Client.BaseCommands.ErrorMessage member:(null)
-Could not load signature of Unity.PlasticSCM.Editor.Gluon.UpdateReport.UpdateReportDialog:UpdateUpdateReportList due to: Could not resolve type with token 0100006b from typeref (expected class 'Codice.Client.BaseCommands.ErrorMessage' in assembly 'unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876') assembly:unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876 type:Codice.Client.BaseCommands.ErrorMessage member:(null)
-Could not load signature of Unity.PlasticSCM.Editor.Gluon.UpdateReport.UpdateReportDialog:GetErrorDetailsText due to: Could not resolve type with token 0100006b from typeref (expected class 'Codice.Client.BaseCommands.ErrorMessage' in assembly 'unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876') assembly:unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876 type:Codice.Client.BaseCommands.ErrorMessage member:(null)
-Could not load signature of Unity.PlasticSCM.Editor.Gluon.UpdateReport.UpdateReportDialog:DoErrorDetailsTextArea due to: Could not resolve type with token 0100006b from typeref (expected class 'Codice.Client.BaseCommands.ErrorMessage' in assembly 'unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876') assembly:unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876 type:Codice.Client.BaseCommands.ErrorMessage member:(null)
-Could not load signature of Unity.PlasticSCM.Editor.Gluon.UpdateReport.UpdateReportDialog:Create due to: Could not resolve type with token 0100006b from typeref (expected class 'Codice.Client.BaseCommands.ErrorMessage' in assembly 'unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876') assembly:unityplastic, Version=11.0.16.8204, Culture=neutral, PublicKeyToken=a107c9c6e34c8876 type:Codice.Client.BaseCommands.ErrorMessage member:(null)
+- Loaded All Assemblies, in  0.812 seconds
+Refreshing native plugins compatible for Editor in 4.73 ms, found 3 plugins.
 Native extension for WindowsStandalone target not found
-Package Manager log level set to [2]
-[Package Manager] Server::EnsureServerProcessIsRunning -- launch failed, reason: Unity was launched with the -noUpm command-line argument
-[Package Manager] UpmClient::Send -- Unable to send message (not connected to UPM process).
-[Package Manager] Cannot connect to Unity Package Manager local server
 Mono: successfully reloaded assembly
-- Finished resetting the current domain, in  0.468 seconds
-Domain Reload Profiling: 960ms
-	BeginReloadAssembly (128ms)
+- Finished resetting the current domain, in  0.786 seconds
+Domain Reload Profiling: 1596ms
+	BeginReloadAssembly (185ms)
 		ExecutionOrderSort (0ms)
-		DisableScriptedObjects (5ms)
+		DisableScriptedObjects (8ms)
 		BackupInstance (0ms)
 		ReleaseScriptingObjects (0ms)
-		CreateAndSetChildDomain (20ms)
-	RebuildCommonClasses (27ms)
-	RebuildNativeTypeToScriptingClass (9ms)
-	initialDomainReloadingComplete (36ms)
-	LoadAllAssembliesAndSetupDomain (291ms)
-		LoadAssemblies (231ms)
+		CreateAndSetChildDomain (27ms)
+	RebuildCommonClasses (50ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (58ms)
+	LoadAllAssembliesAndSetupDomain (506ms)
+		LoadAssemblies (361ms)
 		RebuildTransferFunctionScriptingTraits (0ms)
-		AnalyzeDomain (134ms)
-			TypeCache.Refresh (116ms)
-				TypeCache.ScanAssembly (106ms)
-			ScanForSourceGeneratedMonoScriptInfo (13ms)
-			ResolveRequiredComponents (3ms)
-	FinalizeReload (468ms)
+		AnalyzeDomain (258ms)
+			TypeCache.Refresh (230ms)
+				TypeCache.ScanAssembly (210ms)
+			ScanForSourceGeneratedMonoScriptInfo (20ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (787ms)
 		ReleaseScriptCaches (0ms)
 		RebuildScriptCaches (0ms)
-		SetupLoadedEditorAssemblies (352ms)
+		SetupLoadedEditorAssemblies (557ms)
 			LogAssemblyErrors (0ms)
-			InitializePlatformSupportModulesInManaged (5ms)
+			InitializePlatformSupportModulesInManaged (6ms)
 			SetLoadedEditorAssemblies (3ms)
 			RefreshPlugins (0ms)
-			BeforeProcessingInitializeOnLoad (50ms)
-			ProcessInitializeOnLoadAttributes (271ms)
-			ProcessInitializeOnLoadMethodAttributes (17ms)
-			AfterProcessingInitializeOnLoad (5ms)
+			BeforeProcessingInitializeOnLoad (77ms)
+			ProcessInitializeOnLoadAttributes (434ms)
+			ProcessInitializeOnLoadMethodAttributes (30ms)
+			AfterProcessingInitializeOnLoad (6ms)
 			EditorAssembliesLoaded (0ms)
 		ExecutionOrderSort2 (0ms)
-		AwakeInstancesAfterBackupRestoration (5ms)
-Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
-Refreshing native plugins compatible for Editor in 2.49 ms, found 3 plugins.
+		AwakeInstancesAfterBackupRestoration (10ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.07 seconds
+Refreshing native plugins compatible for Editor in 3.81 ms, found 3 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Unloading 3133 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 30 unused Assets / (56.9 KB). Loaded Objects now: 3594.
-Memory consumption went from 121.2 MB to 121.2 MB.
-Total: 2.749200 ms (FindLiveObjects: 0.227800 ms CreateObjectMapping: 0.113100 ms MarkObjects: 2.315000 ms  DeleteObjects: 0.092200 ms)
+Unloading 3637 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 36 unused Assets / (201.8 KB). Loaded Objects now: 4101.
+Memory consumption went from 160.2 MB to 160.0 MB.
+Total: 5.640400 ms (FindLiveObjects: 0.426100 ms CreateObjectMapping: 0.354400 ms MarkObjects: 4.620500 ms  DeleteObjects: 0.237600 ms)
 
 AssetImportParameters requested are different than current active one (requested -> active):
   custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
-  custom:scripting/precompiled-assembly-types:Unity.PlasticSCM.Editor: fa07261737969afd534745fdbb5a9ba0 -> 
-  custom:scripting/monoscript/fileName/SSOCredentialsDialog.cs: e140ede12a96f68f30062138385171c3 -> 90647cc400823b41df847a6cbfc29026
   custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
   custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
   custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
-  custom:CustomObjectIndexerAttribute: 756ad292c208cfabdd7b50bc23989ffe -> 
+  custom:CustomObjectIndexerAttribute: 97857f43b62cf56f2a63faf6163a3be2 -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 1556554.591726 seconds.
+  path: Assets/Materials/SadnessMat.mat
+  artifactKey: Guid(a1eb6d9db9164584691313e44452daa6) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Materials/SadnessMat.mat using Guid(a1eb6d9db9164584691313e44452daa6) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '17294505362d7278ca1bb2f424a214d7') in 0.168896 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  2.518 seconds
+Refreshing native plugins compatible for Editor in 3.15 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in 15.105 seconds
+Domain Reload Profiling: 17622ms
+	BeginReloadAssembly (172ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (4ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (53ms)
+	RebuildCommonClasses (32ms)
+	RebuildNativeTypeToScriptingClass (15ms)
+	initialDomainReloadingComplete (32ms)
+	LoadAllAssembliesAndSetupDomain (2266ms)
+		LoadAssemblies (2333ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (16ms)
+			TypeCache.Refresh (6ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (9ms)
+	FinalizeReload (15106ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (369ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (60ms)
+			ProcessInitializeOnLoadAttributes (277ms)
+			ProcessInitializeOnLoadMethodAttributes (19ms)
+			AfterProcessingInitializeOnLoad (5ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (7ms)
+Refreshing native plugins compatible for Editor in 4.09 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3573 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 24 unused Assets / (174.5 KB). Loaded Objects now: 4145.
+Memory consumption went from 152.3 MB to 152.1 MB.
+Total: 3.953500 ms (FindLiveObjects: 0.335200 ms CreateObjectMapping: 0.581200 ms MarkObjects: 2.889900 ms  DeleteObjects: 0.146200 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 97857f43b62cf56f2a63faf6163a3be2 -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Prepare
+Refreshing native plugins compatible for Editor in 4.60 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4 unused Assets / (151.0 KB). Loaded Objects now: 4145.
+Memory consumption went from 97.2 MB to 97.1 MB.
+Total: 4.409100 ms (FindLiveObjects: 0.426600 ms CreateObjectMapping: 0.256400 ms MarkObjects: 3.580200 ms  DeleteObjects: 0.144600 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 97857f43b62cf56f2a63faf6163a3be2 -> 
   custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
   custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
   custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
@@ -187,6 +267,431 @@ AssetImportParameters requested are different than current active one (requested
   custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
   custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
   custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
-  custom:scripting/monoscript/fileName/CloudEditionWelcomeWindow.cs: b1721e471183956468462f6b64901640 -> c1777a498406cd95bc755aaf92ab946f
   custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
-  custom:scripting/precompiled-assembly-types:unityplastic: 80ce6fce021ee75cb20edaadb7bf11e0 -> 26b58a4695bcfc4bd2b1d359ee452308
+========================================================================
+Received Import Request.
+  Time since last request: 8410.658541 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleLongHair01_Albedo.png
+  artifactKey: Guid(b8ce21decde314b64bf5c02150bb2963) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleLongHair01_Albedo.png using Guid(b8ce21decde314b64bf5c02150bb2963) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '679e63c086c0293c081105a78965137a') in 0.203541 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000024 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleLongHair01_Module_Normal.png
+  artifactKey: Guid(733a92cc8c2044955930cab23410903a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleLongHair01_Module_Normal.png using Guid(733a92cc8c2044955930cab23410903a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'a402f8848bbbea856032543a05a869c8') in 0.034215 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 150.669731 seconds.
+  path: Assets/UMA/Content/Hair/HairMat 1.mat
+  artifactKey: Guid(dd53ba3e96096e046bdd75a512a41f42) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/HairMat 1.mat using Guid(dd53ba3e96096e046bdd75a512a41f42) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'b48f4e671465e7939e90433fde0862f1') in 0.138582 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 6
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/UMA/Content/Hair/man-haircard 1-Alpha.png
+  artifactKey: Guid(ea5ae972f5147ea4eac10acb648b83ca) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/man-haircard 1-Alpha.png using Guid(ea5ae972f5147ea4eac10acb648b83ca) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'afb8e034412219993bcb77c899df96ec') in 0.025315 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000041 seconds.
+  path: Assets/UMA/Content/Hair/man-haircard 1-ao.png
+  artifactKey: Guid(1afdf426d6c18d94d958683356478fc5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/man-haircard 1-ao.png using Guid(1afdf426d6c18d94d958683356478fc5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '2a90546354b2937331b815f635304900') in 0.028032 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/UMA/Content/Hair/NewHairOverlay.asset
+  artifactKey: Guid(ff02b91324862a848a1766b8b73d5871) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/NewHairOverlay.asset using Guid(ff02b91324862a848a1766b8b73d5871) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '6d5ca76beaa81d411cf4e90fd20f1eb5') in 0.013620 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/UMA/Content/Hair/NewHairMaterial.asset
+  artifactKey: Guid(0da62afd3a3b54343a1dfd0f28d4674b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/NewHairMaterial.asset using Guid(0da62afd3a3b54343a1dfd0f28d4674b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '4ed6da55ef292146bd88bebefd2ee944') in 0.037440 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 4
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/UMA/Content/Hair/ShortHairCards.fbx
+  artifactKey: Guid(f518b34f64e6ae24486b693967c5cd25) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/ShortHairCards.fbx using Guid(f518b34f64e6ae24486b693967c5cd25) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '119de06e03541ed2ab4439671b378f6c') in 0.079731 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 469
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/UMA/Content/Hair/HairMatBiRP.mat
+  artifactKey: Guid(98018701a2bb74d4ab1bd3d1a2e7d74d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/HairMatBiRP.mat using Guid(98018701a2bb74d4ab1bd3d1a2e7d74d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd7ef8128bdb779012939e88e36c175f5') in 0.150381 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 8
+========================================================================
+Received Import Request.
+  Time since last request: 0.000028 seconds.
+  path: Assets/UMA/Content/Hair/LongHairFront.fbx
+  artifactKey: Guid(2daa56165cb1bce42a9c85428b303dc7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/LongHairFront.fbx using Guid(2daa56165cb1bce42a9c85428b303dc7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '35d087cc6b5c1950aeb4ee07b97b0f28') in 0.034222 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 469
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/UMA/Content/Hair/man-haircard 1-depth.png
+  artifactKey: Guid(adbbfee8a2eaf1a4386f6b3044005ece) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Hair/man-haircard 1-depth.png using Guid(adbbfee8a2eaf1a4386f6b3044005ece) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'cd7324acc36edda70730836024aab608') in 0.019567 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 64.430351 seconds.
+  path: Assets/UMA/Content/Contrib/FemaleLongHair/bb_female_hair.asset
+  artifactKey: Guid(e66b2e4a4b5a5fe43803220e43490d32) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/FemaleLongHair/bb_female_hair.asset using Guid(e66b2e4a4b5a5fe43803220e43490d32) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dddad5b17204fafa6c44aaf9bbff445c') in 0.029136 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 24.452578 seconds.
+  path: Assets/UMA/Content/Contrib/MaleShortHair/bb_male_haircut.asset
+  artifactKey: Guid(24721ef91a702b44ba4e82c64a997b4d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/MaleShortHair/bb_male_haircut.asset using Guid(24721ef91a702b44ba4e82c64a997b4d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '9efdf20c1e66c1853e0e2556581d493a') in 0.019180 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.006516 seconds.
+  path: Assets/UMA/Content/Contrib/Textures/Cap_Hair Heightmap.png
+  artifactKey: Guid(bc5c8b0d1465e7e4aa513524f4c04b3e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/Textures/Cap_Hair Heightmap.png using Guid(bc5c8b0d1465e7e4aa513524f4c04b3e) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '2d7d3565f63db3d789eb6aa7c18bf9e4') in 0.032554 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000019 seconds.
+  path: Assets/UMA/Content/Core/HumanMale/Overlays/Complexion/Body Hair.asset
+  artifactKey: Guid(060710660a79b9549b07a47ba0c1fbe2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Core/HumanMale/Overlays/Complexion/Body Hair.asset using Guid(060710660a79b9549b07a47ba0c1fbe2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '023f017038b84bb1fd86480d7ce93217') in 0.042424 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 4
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/UMA/Content/Contrib/Textures/Cap_Hair.png
+  artifactKey: Guid(bd12cd8e19c388f43aa93bedfbcb3d95) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/Textures/Cap_Hair.png using Guid(bd12cd8e19c388f43aa93bedfbcb3d95) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0ca1c0f462ff24893b0b99b2ec2fe397') in 0.030009 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.942662 seconds.
+  path: Assets/UMA/Content/Contrib/Male_ShavedHead/Cap_Hair_Overlay.asset
+  artifactKey: Guid(d10c6db5c35334a4c87b351ed1e142bf) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/Male_ShavedHead/Cap_Hair_Overlay.asset using Guid(d10c6db5c35334a4c87b351ed1e142bf) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '2c9e41581a47c89f12b14500125f3157') in 0.033461 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 5
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleHair2.png
+  artifactKey: Guid(1daa9b20b431b164ca35fc614c9fca1d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleHair2.png using Guid(1daa9b20b431b164ca35fc614c9fca1d) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0550a9b0da5388f99db0368d326558f7') in 0.033668 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.697618 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleHair3.png
+  artifactKey: Guid(03c6257f7fe1aa149852f48c96f60e17) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleHair3.png using Guid(03c6257f7fe1aa149852f48c96f60e17) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'b1dbea44d9583a9551877925e61935e1') in 0.026633 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.000020 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Slots/Hair/FemaleLongHair01.asset
+  artifactKey: Guid(0dfbf95a2c3548040a6cc23330e64d76) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Slots/Hair/FemaleLongHair01.asset using Guid(0dfbf95a2c3548040a6cc23330e64d76) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '662c33eee5a066e9b09663faa67aca56') in 0.017471 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000084 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Slots/Hair/FemaleLongHair01_Module.asset
+  artifactKey: Guid(ce2cca2d60a3a964e96c77683b6263db) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Slots/Hair/FemaleLongHair01_Module.asset using Guid(ce2cca2d60a3a964e96c77683b6263db) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '53c2843080d03a7825c24bc7217e1210') in 0.011147 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 3.898630 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleLongHair01_Roughness.png
+  artifactKey: Guid(a64ceed9e05dd4321afd27062f44e4e8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleLongHair01_Roughness.png using Guid(a64ceed9e05dd4321afd27062f44e4e8) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '89e47b923b704c2acc84db2052fcb295') in 0.025540 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/UMA/Content/Contrib/FemaleLongHair/FemaleLongHair_Overlay.asset
+  artifactKey: Guid(304fc44cf9ff5ad428e4802e082702c5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/FemaleLongHair/FemaleLongHair_Overlay.asset using Guid(304fc44cf9ff5ad428e4802e082702c5) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'bbacd3edd94c962b31585624b9e50dd9') in 0.025724 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 143.251412 seconds.
+  path: Assets/UMA/Content/Contrib/FemaleLongHair/FemaleLongHair_Slot.asset
+  artifactKey: Guid(1aadd11c8710fd842821fa962b7d66c4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Contrib/FemaleLongHair/FemaleLongHair_Slot.asset using Guid(1aadd11c8710fd842821fa962b7d66c4) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dff3b016aab1294262260fc59b37faca') in 0.018760 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000031 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Slots/Hair/FemaleShortHair01.asset
+  artifactKey: Guid(5baae6388af63c0448e6d614fa7586b3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Slots/Hair/FemaleShortHair01.asset using Guid(5baae6388af63c0448e6d614fa7586b3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '5b3959e47b0a8ff9d08740742dcd4e20') in 0.011079 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Overlays/Hair/FemaleShortHair01.asset
+  artifactKey: Guid(30819781a55e5b540abd5f8a35901ca2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Overlays/Hair/FemaleShortHair01.asset using Guid(30819781a55e5b540abd5f8a35901ca2) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'd661d013e2556b55557e68fe6d6dcc4b') in 0.028852 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleShortHair01_Albedo.png
+  artifactKey: Guid(8e3e85822505e47619ce96f92fcdb1d0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Textures/Hair/FemaleShortHair01_Albedo.png using Guid(8e3e85822505e47619ce96f92fcdb1d0) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'dafa6256d7d3b1c9c61333702f44a57e') in 0.022375 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000026 seconds.
+  path: Assets/UMA/Examples/Physics Examples/Assets/Slots/BoneyTail/Hair.asset
+  artifactKey: Guid(aade57d3ceb6b4743b5fbf5d6915b5b6) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Examples/Physics Examples/Assets/Slots/BoneyTail/Hair.asset using Guid(aade57d3ceb6b4743b5fbf5d6915b5b6) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'e9cd47f3b8cd6d5e4c6b38916849432d') in 0.050256 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.071751 seconds.
+  path: Assets/UMA/Content/Core/HumanShared/Textures/Hair/Hair [TangentDir].psd
+  artifactKey: Guid(395774a457a5bf443bdbb9ebca220b4f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Core/HumanShared/Textures/Hair/Hair [TangentDir].psd using Guid(395774a457a5bf443bdbb9ebca220b4f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '4a01082d3b1a630a4c9b83adbeaa89c3') in 0.020981 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/UMA/Examples/DynamicCharacterSystem Examples/Assets/Demo/Toon/Wardrobe1/Textures/Hair/Hair_Long_Braided_1_normal.png
+  artifactKey: Guid(da079680760bd614d9904591f776b5d1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Examples/DynamicCharacterSystem Examples/Assets/Demo/Toon/Wardrobe1/Textures/Hair/Hair_Long_Braided_1_normal.png using Guid(da079680760bd614d9904591f776b5d1) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '1f1c93f379d34cebeb7a84d0340a03aa') in 0.029383 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/UMA/Content/Core/HumanShared/Textures/Hair/HAIR_Dupgrade.tga
+  artifactKey: Guid(92914de304309e747853a495770218e9) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Core/HumanShared/Textures/Hair/HAIR_Dupgrade.tga using Guid(92914de304309e747853a495770218e9) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'adb6e85d71019ae347150759a9ea3b04') in 0.033094 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 2
+========================================================================
+Received Import Request.
+  Time since last request: 4.204087 seconds.
+  path: Assets/UMA/Examples/DynamicCharacterSystem Examples/Assets/Demo/Toon/Wardrobe1/Hair/Hair_Long_Braided_Hair_1_Slot.asset
+  artifactKey: Guid(297b82798f9c2de4b891d273268dd65b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Examples/DynamicCharacterSystem Examples/Assets/Demo/Toon/Wardrobe1/Hair/Hair_Long_Braided_Hair_1_Slot.asset using Guid(297b82798f9c2de4b891d273268dd65b) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'ba9c68cae2987445a1049b411641b2c3') in 0.021366 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Import Request.
+  Time since last request: 0.000017 seconds.
+  path: Assets/UMA/Examples/DynamicCharacterSystem Examples/Assets/GUI/Colors/HairColors.asset
+  artifactKey: Guid(b3b6cfa4c2da1004cb1e49feb8144d30) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Examples/DynamicCharacterSystem Examples/Assets/GUI/Colors/HairColors.asset using Guid(b3b6cfa4c2da1004cb1e49feb8144d30) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'de2ed36d4571bd7ff345c2b73e0f7dd4') in 0.248610 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 1
+========================================================================
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.378 seconds
+Refreshing native plugins compatible for Editor in 3.02 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.848 seconds
+Domain Reload Profiling: 1225ms
+	BeginReloadAssembly (145ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (4ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (44ms)
+	RebuildCommonClasses (26ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (26ms)
+	LoadAllAssembliesAndSetupDomain (170ms)
+		LoadAssemblies (225ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (11ms)
+			TypeCache.Refresh (4ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (849ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (372ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (5ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (64ms)
+			ProcessInitializeOnLoadAttributes (277ms)
+			ProcessInitializeOnLoadMethodAttributes (19ms)
+			AfterProcessingInitializeOnLoad (5ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (7ms)
+Refreshing native plugins compatible for Editor in 3.34 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3574 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 24 unused Assets / (174.6 KB). Loaded Objects now: 4158.
+Memory consumption went from 157.2 MB to 157.1 MB.
+Total: 3.442500 ms (FindLiveObjects: 0.280500 ms CreateObjectMapping: 0.222500 ms MarkObjects: 2.801100 ms  DeleteObjects: 0.136200 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 97857f43b62cf56f2a63faf6163a3be2 -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Prepare
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.383 seconds
+Refreshing native plugins compatible for Editor in 2.37 ms, found 3 plugins.
+Native extension for WindowsStandalone target not found
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.858 seconds
+Domain Reload Profiling: 1239ms
+	BeginReloadAssembly (143ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (5ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (35ms)
+	RebuildCommonClasses (26ms)
+	RebuildNativeTypeToScriptingClass (9ms)
+	initialDomainReloadingComplete (24ms)
+	LoadAllAssembliesAndSetupDomain (178ms)
+		LoadAssemblies (241ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (12ms)
+			TypeCache.Refresh (5ms)
+				TypeCache.ScanAssembly (0ms)
+			ScanForSourceGeneratedMonoScriptInfo (0ms)
+			ResolveRequiredComponents (5ms)
+	FinalizeReload (858ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (377ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			SetLoadedEditorAssemblies (3ms)
+			RefreshPlugins (0ms)
+			BeforeProcessingInitializeOnLoad (65ms)
+			ProcessInitializeOnLoadAttributes (277ms)
+			ProcessInitializeOnLoadMethodAttributes (20ms)
+			AfterProcessingInitializeOnLoad (6ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (8ms)
+Refreshing native plugins compatible for Editor in 3.89 ms, found 3 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Unloading 3573 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 24 unused Assets / (174.6 KB). Loaded Objects now: 4161.
+Memory consumption went from 158.9 MB to 158.8 MB.
+Total: 4.003200 ms (FindLiveObjects: 0.381100 ms CreateObjectMapping: 0.262300 ms MarkObjects: 3.173800 ms  DeleteObjects: 0.184900 ms)
+
+Prepare: number of updated asset objects reloaded= 0
+AssetImportParameters requested are different than current active one (requested -> active):
+  custom:container-demuxer-ogg: 62fdf1f143b41e24485cea50d1cbac27 -> 
+  custom:video-codec-MediaFoundation-h265: 746d11721c4dcdbdad8f713fa42b33f4 -> 
+  custom:video-decoder-ogg-theora: a1e56fd34408186e4bbccfd4996cb3dc -> 
+  custom:framework-win-MediaFoundation: 216162199b28c13a410421893ffa2e32 -> 
+  custom:CustomObjectIndexerAttribute: 97857f43b62cf56f2a63faf6163a3be2 -> 
+  custom:container-demuxer-webm: 4f35f7cbe854078d1ac9338744f61a02 -> 
+  custom:container-muxer-webm: aa71ff27fc2769a1b78a27578f13a17b -> 
+  custom:video-decoder-webm-vp8: 9c59270c3fd7afecdb556c50c9e8de78 -> 
+  custom:SearchIndexIgnoredProperties: e643bd26f0fe6173181afceb89e7c659 -> 
+  custom:AudioImporter_EditorPlatform: d09bf68614088b80899f8185d706f6e7 -> 
+  custom:video-encoder-webm-vp8: eb34c28f22e8b96e1ab97ce403110664 -> 
+  custom:audio-decoder-ogg-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+  custom:audio-encoder-webm-vorbis: bf7c407c2cedff20999df2af8eb42d56 -> 
+========================================================================
+Received Import Request.
+  Time since last request: 1119.347257 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemalePants2.png
+  artifactKey: Guid(4d03d3c3c1a8a1b42a7fc3b1e7257673) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemalePants2.png using Guid(4d03d3c3c1a8a1b42a7fc3b1e7257673) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '510dc22b41291a8a4333708f9b7ea325') in 0.099541 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleShirt4.png
+  artifactKey: Guid(a2d8033d2ee207e4f8d529dfa3835eed) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleShirt4.png using Guid(a2d8033d2ee207e4f8d529dfa3835eed) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: 'ec6522d0bca8fa7507c8c3e7c2a751f0') in 0.025299 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.000023 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleUndies.png
+  artifactKey: Guid(450b02d22ce9235439792daf9fcedabd) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleUndies.png using Guid(450b02d22ce9235439792daf9fcedabd) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '0ff55ba1e2dc6575584f6a40abf3775a') in 0.022806 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleSwappedFace.png
+  artifactKey: Guid(28a455e10b4569f45b780b004fa33b90) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/UMA/Content/Example/HumanFemale/Recipes/WardrobeRecipes/HumanFemale/Thumbs/FemaleSwappedFace.png using Guid(28a455e10b4569f45b780b004fa33b90) Importer(815301076,1909f56bfc062723c751e8b465ee728b)  -> (artifact id: '94f4edf0a07600382f5bd6163618ee85') in 0.022207 seconds
+Number of updated asset objects reloaded before import = 0
+Number of asset objects unloaded after import = 3
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+TcpMessagingSession - receive error: operation aborted. errorcode: 995, details: The I/O operation has been aborted because of either a thread exit or an application request.
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0
