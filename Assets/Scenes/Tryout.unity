@@ -592,6 +592,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a54fde34eec40964b94d71ee0aba9889, type: 3}
+--- !u!114 &102641825 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6782112333398131215, guid: a54fde34eec40964b94d71ee0aba9889, type: 3}
+  m_PrefabInstance: {fileID: 102641824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fd2661724b5ab24ea2d5da16a31cb27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &120722174
 GameObject:
   m_ObjectHideFlags: 0
@@ -3746,7 +3757,7 @@ PrefabInstance:
     - target: {fileID: 8111781155169087978, guid: db13863ec49eaf848b7d0828f78b6470, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: d1e2ffc8a9d517546a70e9d1b35bbb1b, type: 2}
+      objectReference: {fileID: 2100000, guid: 0fbb0750e140e9144a44780abd3c7150, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6204,7 +6215,6 @@ GameObject:
   - component: {fileID: 7611053550516106497}
   - component: {fileID: 7611053550516106499}
   - component: {fileID: 7611053550516106501}
-  - component: {fileID: 7611053550516106500}
   - component: {fileID: 7611053550516106502}
   m_Layer: 0
   m_Name: UMADynamicCharacterAvatar
@@ -6242,7 +6252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcffb0a198605474c8a4d1c67c1515fe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  context: {fileID: 0}
+  context: {fileID: 102641825}
   umaData: {fileID: 7611053550516106499}
   defaultRendererAsset: {fileID: 0}
   umaRecipe: {fileID: 11400000, guid: d3995223b7bbc2345a73ede40763c8d4, type: 2}
@@ -8060,24 +8070,6 @@ MonoBehaviour:
   characterHeight: 2
   characterRadius: 0.25
   characterMass: 50
---- !u!114 &7611053550516106500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 722179453622603159}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e2fe988252fcdb4e8cb91b2aa7f2820, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  raceName: HumanFemale
-  raceController: {fileID: 0}
-  wardrobeItems: []
-  hairColor: {r: 1, g: 0, b: 0, a: 1}
-  DCAPrefab: {fileID: 0}
-  CharacterString: 
 --- !u!114 &7611053550516106501
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using System;
+using System.IO;
 using UnityEngine;
 using UMA;
 using UMA.CharacterSystem;
@@ -12,10 +14,13 @@ public class AvatarCreation : MonoBehaviour
     // Characteristics of avatar
     [TextArea(3, 12)]
     public string CharacteristicsString;
+    Material[] emotionMaterials;
 
     // TODO: remove placeholders
-    public int howMany; // has to be inferred by the numbers of emotion screenshots later
-    public bool now = false; // placeholder for a call from the GameManager
+    public bool createAvatars = false; // placeholder for a call from the GameManager
+    public bool changeMaterial = false;
+
+    private GameObject[] avatars;
 
     // Start is called before the first frame update
     void Start()
@@ -26,39 +31,77 @@ public class AvatarCreation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (now)
+        if (createAvatars)
         {
+            createAvatars = false;
             InstantiateAvatars();
-            now = false;
+        }
+        if (changeMaterial)
+        {
+            changeMaterial = false;
+            ChangeMaterials();
         }
     }
-    
+
     public void InstantiateAvatars()
     {
-        for(int i = 0; i < howMany; i++)
+        emotionMaterials = GetEmotionMaterials();
+        avatars = new GameObject[emotionMaterials.Length];
+        for (int i = 0; i < emotionMaterials.Length; i++)
         {
             GameObject avatar = GameObject.Instantiate(AvatarPrefab);
-            var DCA = avatar.GetComponent<DynamicCharacterAvatar>();
+            DynamicCharacterAvatar DCA = avatar.GetComponent<DynamicCharacterAvatar>();
 
             if (!string.IsNullOrEmpty(CharacteristicsString))
             {
-                foreach (UMAWardrobeRecipe recipe in wardrobeItems)
+                DCA.LoadAvatarDefinition(CharacteristicsString);  // old breastSize:578, breastcleveage: 1E64
+                foreach (UMAWardrobeRecipe recipe in wardrobeItems) // TODO: does not work at the moment
                 {
+
                     DCA.preloadWardrobeRecipes.recipes.Add(new DynamicCharacterAvatar.WardrobeRecipeListItem(recipe));
-                }   
+                }
 
-                DCA.LoadAvatarDefinition(CharacteristicsString);
+                
+
             }
-
+            
             avatar.transform.position = new Vector3(0f, 0.5f, 0f);
-            avatar.SetActive(true);
+            //avatar.SetActive(true);
+
+            
+            avatars[i] = avatar;
+        }
+    }
+    
+
+    // Change the materials of the avatars' clothings so that they show "different emotions"
+    private void ChangeMaterials()
+    {
+        foreach(GameObject avatar in avatars)
+        {
+            Debug.Log(avatar);
+            DynamicCharacterAvatar DCA = avatar.GetComponent<DynamicCharacterAvatar>();
+            foreach (SlotData slot in DCA.umaData.umaRecipe.slotDataList)
+                {
+                    if (slot == null) continue;
+                    if (slot.asset == null) continue;
+
+                    // Change UMA material's Unity material
+                    if (slot.material != null && emotionMaterials[0] != null)
+                    {
+                        slot.material.material = emotionMaterials[0];
+                    }
+
+                }
         }
     }
 
-    // Change the materials of the avatars' clothings so that they show "different emotions"
-    private void ChangeMaterial()
-    {
 
+    private Material[] GetEmotionMaterials()
+    {
+        Debug.Log(Directory.GetCurrentDirectory());
+        Material[] emotionMaterials = Resources.LoadAll<Material>("EmotionMaterials");
+        return emotionMaterials;
     }
     
 
