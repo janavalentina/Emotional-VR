@@ -300,13 +300,14 @@ MonoBehaviour:
   raceController: {fileID: 0}
   wardrobeItems:
   - {fileID: 11400000, guid: 53a236a7ccb00374dbbed2f13dc8509d, type: 2}
-  - {fileID: 11400000, guid: d40e65714e237a3499a2eada8f3411c6, type: 2}
+  - {fileID: 11400000, guid: 2f138c428389dac489ae6bd6303bf89f, type: 2}
+  - {fileID: 11400000, guid: 20c9259364a58404eb9049b15587fbcd, type: 2}
   AvatarPrefab: {fileID: 1677979374131142649, guid: a58ad37f7a11d0247810f306a865a4d8, type: 3}
   CharacteristicsString: 'AA*
 
     R:HumanFemale
 
-    W:FemaleShirt3,FemaleTallShoes_White,FemaleHair2,FemaleSportPants_Recipe,FemaleUndies,
+    W:FemaleShirt1,FemalePants2,FemaleTallShoes_White,
 
     C:Hair,3=0,FF2D1010;
 
@@ -329,11 +330,11 @@ MonoBehaviour:
 
     C:Shirt1,3=0,FFE43737;
 
-    D:height=1726;headWidth=176A;upperWeight=1335;lowerWeight=1651;legsSize=137A;belly=1B5B;noseSize=154C;noseCurve=1D4C;noseInclination=ED8;nosePosition=158B;nosePronounced=FDC;noseFlatten=1111;chinSize=1414;chinPronounced=1D16;chinPosition=160E;mandibleSize=11F8;cheekSize=19A4;lowCheekPronounced=97F;lipsSize=E64;mouthSize=1C5D;eyeRotation=228D;eyeSize=1D8D;breastSize=578;breastCleavage=1E64;eyeSpacing=1B07;
+    D:height=1726;headWidth=176A;upperWeight=1335;lowerWeight=1651;legsSize=137A;belly=1B5B;noseSize=154C;noseCurve=1D4C;noseInclination=ED8;nosePosition=158B;nosePronounced=FDC;noseFlatten=1111;chinSize=1414;chinPronounced=1D16;chinPosition=160E;mandibleSize=11F8;cheekSize=19A4;lowCheekPronounced=97F;lipsSize=E64;mouthSize=1C5D;eyeRotation=228D;eyeSize=1D8D;breastSize=1;breastCleavage=1;eyeSpacing=1B07;
 
 '
-  howMany: 2
-  now: 0
+  createAvatars: 0
+  changeMaterial: 0
 --- !u!4 &1008015041
 Transform:
   m_ObjectHideFlags: 0
