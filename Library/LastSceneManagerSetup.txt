@@ -1,10 +1,5 @@
 sceneSetups:
-- path: Assets/Scenes/Tryout.unity
-  isLoaded: 1
-  isActive: 0
-  isSubScene: 0
-- path: Assets/UMA/Examples/HowTo Examples/How to Construct and load a DCA from a
-    prefab.unity
+- path: Assets/Scenes/Experiment.unity
   isLoaded: 1
   isActive: 1
   isSubScene: 0
