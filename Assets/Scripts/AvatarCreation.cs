@@ -5,10 +5,10 @@ using System.IO;
 using UnityEngine;
 using UMA;
 using UMA.CharacterSystem;
+using UnityEngine.Rendering;
 
 public class AvatarCreation : MonoBehaviour
 {
-    public RuntimeAnimatorController raceController; // TODO: check if needed
     public List<UMAWardrobeRecipe> wardrobeItems;
     public GameObject AvatarPrefab;
     public GameObject ChairPrefab;
@@ -22,7 +22,6 @@ public class AvatarCreation : MonoBehaviour
 
     // TODO: remove placeholders
     public bool createAvatars = false; // placeholder for a call from the GameManager
-    public bool changeMaterials = false; //
 
     GameObject[] avatars;
 
@@ -31,7 +30,8 @@ public class AvatarCreation : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        CreateEmotionMaterialsAndDetermineAvatarCount();
+        CalculatePositions();
     }
 
     // Update is called once per frame
@@ -42,19 +42,10 @@ public class AvatarCreation : MonoBehaviour
             createAvatars = false;
             InstantiateAvatars();
         }
-        if (changeMaterials)
-        {
-            changeMaterials = false;
-            ChangeMaterials();
-        }
     }
 
     public void InstantiateAvatars()
     {
-        GetEmotionMaterials();
-        CalculatePositions();
-        
-
         avatars = new GameObject[avatarCount];
         for (int i = 0; i < avatarCount; i++)
         {
@@ -64,7 +55,7 @@ public class AvatarCreation : MonoBehaviour
             if (!string.IsNullOrEmpty(CharacteristicsString))
             {
                 DCA.LoadAvatarDefinition(CharacteristicsString);  // old breastSize:578, breastcleveage: 1E64
-                foreach (UMAWardrobeRecipe recipe in wardrobeItems) // TODO: does not work at the moment
+                foreach (UMAWardrobeRecipe recipe in wardrobeItems) // TODO: does not work at the moment but maybe it is not needed anyways
                 {
                     DCA.preloadWardrobeRecipes.recipes.Add(new DynamicCharacterAvatar.WardrobeRecipeListItem(recipe));
                 }
@@ -74,12 +65,15 @@ public class AvatarCreation : MonoBehaviour
 
             avatars[i] = avatar;
 
+            StartCoroutine(ChangeMaterials());
+
 
             // Instantiate a chair for the avatar to sit on
             GameObject chair = GameObject.Instantiate(ChairPrefab);
             chair.transform.position = avatarPositions[i];
             // Make the chair face towards the center
-            chair.transform.LookAt(Vector3.zero);  // TODO: fix chairs not facing center
+            chair.transform.LookAt(Vector3.zero);  
+            chair.transform.Rotate(new Vector3(0,90,0));
             // Put the avatar on the chair
             Transform seatPoint = chair.transform.Find("SeatPoint");
             avatar.transform.position = seatPoint.position;
@@ -89,29 +83,47 @@ public class AvatarCreation : MonoBehaviour
     }
 
 
-    
 
 
-
-    private void ChangeMaterials()
+    private IEnumerator ChangeMaterials()
     {
+        // Wait for as many frames as there are avatars created. Otherwise the avatars are not dressed correctly.
+        yield return StartCoroutine(WaitFor.Frames(avatarCount)); 
+
         for (int i = 0; i < avatars.Length; i++)
         {
-            DynamicCharacterAvatar DCA = avatars[i].GetComponent<DynamicCharacterAvatar>();
-            // Change the material of the avatar to an emotion material
-            foreach (SlotData slot in DCA.umaData.umaRecipe.slotDataList)
+            SkinnedMeshRenderer renderer = avatars[i].GetComponentInChildren<SkinnedMeshRenderer>();
+
+            // Get all the materials of the current avatar (gives a copy)
+            Material[] mats = renderer.materials;
+            // Change the material of the t-shirt
+            mats[6] = emotionMaterials[i];
+            // Reassign the array back, so that the changes have an effect
+            renderer.materials = mats;
+        }
+    }
+
+    
+    // Small class to wait for a specified number of frames.
+    // Found here: https://ivanderevianko.com/2015/05/unity3d-waitforframes-in-coroutine 
+    // Use like: 
+    /*
+    public IEnumerator CoroutineAction()
+    {
+        // do some actions here   
+        yield return StartCoroutine(WaitFor.Frames(5)); // wait for 5 frames
+        // do some actions after 5 frames
+    }
+    */
+    public static class WaitFor
+    {
+        public static IEnumerator Frames(int frameCount)
+        {
+            while (frameCount > 0)
             {
-                if (slot == null || slot.asset == null) continue;
-                if (slot.slotName != "FemaleTshirt01" && slot.slotName != "FemaleTallShoes" && slot.slotName != "FemalePants1") continue;
-
-                if (slot.material != null && emotionMaterials[i] != null)
-                {
-                    Material matInstance = Instantiate(emotionMaterials[i]); // TODO: fix avatars wearing the same emotion material
-                    slot.material.material = matInstance;
-                }
-
+                frameCount--;
+                yield return null;
             }
-            DCA.BuildCharacter(true);
         }
     }
 
@@ -120,12 +132,30 @@ public class AvatarCreation : MonoBehaviour
 
     // From a local folder, load the emotion screenshots and create a material from them.
     // Store the emotion materials in an array.
-    // TODO: get emotion screenshots and create a material from them
-    private void GetEmotionMaterials()
+    private void CreateEmotionMaterialsAndDetermineAvatarCount()
     {
-        Texture2D[] emotionTextures = Resources.LoadAll<Texture2D>("EmotionTextures");
-        emotionMaterials = Resources.LoadAll<Material>("EmotionMaterials");
-        avatarCount = emotionMaterials.Length;
+        Texture2D[] emotionTextures = Resources.LoadAll<Texture2D>("EmotionTextures");  // Possible to load pictures from OpenBrush folder, maybe change to that
+
+        if (emotionTextures == null)
+        {
+            Debug.LogError("Texture not found at Resources/");
+            return;
+        }
+
+        // By the number of emotion textures, we can determine the number of avatars to create
+        avatarCount = emotionTextures.Length;
+
+        // Create the materials from the emotion textures
+        emotionMaterials = new Material[emotionTextures.Length];
+        for (int i = 0; i < emotionTextures.Length; i++)
+        {
+            // Create a material using a standard shader
+            Material mat = new Material(Shader.Find("Standard"));
+            // Assign the texture
+            mat.mainTexture = emotionTextures[i];
+            // Add the material to the emotion materials list
+            emotionMaterials[i] = mat;
+        }
     }
     
 
