@@ -472,63 +472,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1912709556
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1469120691001176344, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_Name
-      value: Chair
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.173
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2145653078761851151, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
 --- !u!1 &1941957396
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,7 +501,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c73fe03d8fedc984591b071793463faf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  raceController: {fileID: 0}
   wardrobeItems: []
   AvatarPrefab: {fileID: 153068, guid: 5c80fc4442f8349969abea6c1a0f1faa, type: 3}
   ChairPrefab: {fileID: 1469120691001176344, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
@@ -593,7 +535,6 @@ MonoBehaviour:
 
 '
   createAvatars: 0
-  changeMaterials: 0
 --- !u!4 &1941957398
 Transform:
   m_ObjectHideFlags: 0
@@ -618,4 +559,3 @@ SceneRoots:
   - {fileID: 1089359963}
   - {fileID: 1941957398}
   - {fileID: 99830570}
-  - {fileID: 1912709556}
