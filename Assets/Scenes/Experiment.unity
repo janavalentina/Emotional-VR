@@ -2306,7 +2306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wardrobeItems: []
   AvatarPrefab: {fileID: 8353308919067686457, guid: 848d396249135fd4b8c98ffcfcf91883, type: 3}
-  ChairPrefab: {fileID: 1469120691001176344, guid: 0669a1e89b3a4e14e8fb10f8ef53bf83, type: 3}
+  ChairPrefab: {fileID: 5108090368736049800, guid: c69880cdbd42388458505a7014521f8e, type: 3}
   CharacteristicsString: 'AA*
 
     R:HumanFemale

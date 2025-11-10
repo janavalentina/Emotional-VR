@@ -5432,7 +5432,7 @@ MonoBehaviour:
   gazeWeight: 0
   gazeMode: 0
   overrideMecanimEyes: 1
-  overrideMecanimJaw: 0
+  overrideMecanimJaw: 1
   overrideMecanimNeck: 0
   overrideMecanimHead: 0
   overrideMecanimHands: 0
