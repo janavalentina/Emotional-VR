@@ -6,6 +6,7 @@ using UnityEngine;
 using UMA;
 using UMA.CharacterSystem;
 using UnityEngine.Rendering;
+using UMA.PoseTools;
 
 public class AvatarCreation : MonoBehaviour
 {
@@ -97,6 +98,16 @@ public class AvatarCreation : MonoBehaviour
             mats[6] = emotionMaterials[i];
             // Reassign the array back, so that the changes have an effect
             renderer.materials = mats;
+
+            // Change face expression settings 
+            UMAExpressionPlayer explay = avatars[i].GetComponent<UMAExpressionPlayer>();
+            explay.overrideMecanimJaw = true;
+
+            // Modify the avatar's collider to allow the avatar to sit correctly on the chair
+            CapsuleCollider collider = avatars[i].GetComponent<CapsuleCollider>();
+            collider.height = 1.0f; // reduce height
+            collider.radius = 0.27f; // reduce radius
+            collider.center = new Vector3(0, 1.1f, 0); // raise center
         }
     }
 
