@@ -71,7 +71,7 @@ public class AvatarCreation : MonoBehaviour
             chair.transform.position = avatarPositions[i];
             // Make the chair face towards the center
             chair.transform.LookAt(Vector3.zero);
-            chair.transform.Rotate(new Vector3(0, 90, 0));
+            //chair.transform.Rotate(new Vector3(0, 90, 0));
             // Put the avatar on the chair
             Transform seatPoint = chair.transform.Find("SeatPoint");
             avatar.transform.position = seatPoint.position;
@@ -106,7 +106,7 @@ public class AvatarCreation : MonoBehaviour
             // Modify the avatar's collider to allow the avatar to sit correctly on the chair
             CapsuleCollider collider = avatars[i].GetComponent<CapsuleCollider>();
             collider.height = 1.0f; // reduce height
-            collider.radius = 0.27f; // reduce radius
+            collider.radius = 0.1f; // reduce radius
             collider.center = new Vector3(0, 1.1f, 0); // raise center
         }
     }
@@ -170,7 +170,7 @@ public class AvatarCreation : MonoBehaviour
     // Calculate the positions of the avatars so that they are sitting evenly distributed in a circle
     private void CalculatePositions()
     {
-        float radius = 5f;
+        float radius = 4f;
         avatarPositions = new Vector3[avatarCount];
 
         for (int i = 0; i < avatarCount; i++)
@@ -178,7 +178,7 @@ public class AvatarCreation : MonoBehaviour
             // Calculate angle in radians
             float angle = i * Mathf.PI * 2 / avatarCount;
 
-            // Calculate x and z coordinates (keeping y = 0 for ground level)
+            // Calculate x and z coordinates (y=0 for ground level)
             float x = Mathf.Cos(angle) * radius;
             float z = Mathf.Sin(angle) * radius;
             Vector3 position = new Vector3(x, 0, z);
