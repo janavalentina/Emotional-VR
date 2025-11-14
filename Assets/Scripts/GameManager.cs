@@ -2,16 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    public int phase = 0;
+    public enum Language // Create an enum to make a dropdown list in the editor
+    {
+        German,
+        English
+    }
+    public Language language = Language.German;
+    public int phase = 1;
     public GameObject player;
     public InputActionMap playerInputs;
 
 
-
     private AvatarCreation avatarCreater;
+    private bool isMeditationRunning = false;
 
 
     // Start is called before the first frame update
@@ -26,7 +33,7 @@ public class GameManager : MonoBehaviour
     // Keeps track of phases
     void Update()
     {
-        if (phase == 0)
+        if (phase == 1)
         {
             phase = 2;
             StartCoroutine(Phase2());
@@ -55,16 +62,27 @@ public class GameManager : MonoBehaviour
 
             // Wait until user presses the side button of the controller 
             yield return new WaitUntil(() => sideButtonCanceled);
-            Debug.Log(i);
             sideButtonCanceled = false;
-            // Send user to the meditation space
 
+            // Send user to the meditation space
+            // For this, load meditation scene and wait for it to be loaded
+            yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
+            // Start the meditation
+            MeditationManager medManager = FindObjectOfType<MeditationManager>();
+            player.transform.position = medManager.meditationPosition.position;
+            player.transform.rotation = medManager.meditationPosition.rotation;
+            isMeditationRunning = true;
+            StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
+            yield return new WaitUntil(() => !isMeditationRunning);
+            SceneManager.UnloadSceneAsync("Meditation");
         }
 
         // 3. Show UI Field that prepares the user for the transition to phase 3
-
+        
 
     }
+
+    
     
 
     private IEnumerator Phase3()
