@@ -4,7 +4,13 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Experiment.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/Meditation.unity
+    guid: aa7616ba43319a54da1ada41f9650d85
   m_configObjects:
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 1bfc42ba0d3aac24a8fa5f72a374859d, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 754a4ac59f3db85438839f55429c4cf2, type: 2}
