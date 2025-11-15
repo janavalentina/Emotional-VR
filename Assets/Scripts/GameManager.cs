@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -15,16 +16,17 @@ public class GameManager : MonoBehaviour
     public int phase = 1;
     public GameObject player;
     public InputActionMap playerInputs;
+    public Image emotionalView;
 
 
-    private AvatarCreation avatarCreater;
+    private AvatarCreater avatarCreater;
     private bool isMeditationRunning = false;
 
 
     // Start is called before the first frame update
     void Start()
     {
-        avatarCreater = FindObjectOfType<AvatarCreation>();
+        avatarCreater = FindObjectOfType<AvatarCreater>();
         avatarCreater.InstantiateAvatars();
         playerInputs.Enable();
     }
@@ -60,13 +62,22 @@ public class GameManager : MonoBehaviour
             player.transform.position = avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position;
             player.transform.LookAt(Vector3.zero);
 
+            // Color the user's view in the current emotion for more immersion
+            emotionalView.gameObject.SetActive(true);
+            emotionalView.sprite = avatarCreater.emotionSprites[i];
+            
+
+
             // Wait until user presses the side button of the controller 
             yield return new WaitUntil(() => sideButtonCanceled);
             sideButtonCanceled = false;
 
+            
             // Send user to the meditation space
             // For this, load meditation scene and wait for it to be loaded
             yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
+            // Hide the emotionalView
+            emotionalView.gameObject.SetActive(false);
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
             player.transform.position = medManager.meditationPosition.position;
@@ -75,6 +86,8 @@ public class GameManager : MonoBehaviour
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
             yield return new WaitUntil(() => !isMeditationRunning);
             SceneManager.UnloadSceneAsync("Meditation");
+            
+
         }
 
         // 3. Show UI Field that prepares the user for the transition to phase 3

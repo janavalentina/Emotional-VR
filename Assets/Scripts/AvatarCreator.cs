@@ -8,7 +8,7 @@ using UMA.CharacterSystem;
 using UnityEngine.Rendering;
 using UMA.PoseTools;
 
-public class AvatarCreation : MonoBehaviour
+public class AvatarCreater : MonoBehaviour
 {
     public List<UMAWardrobeRecipe> wardrobeItems;
     public GameObject AvatarPrefab;
@@ -17,6 +17,7 @@ public class AvatarCreation : MonoBehaviour
     [TextArea(3, 12)]
     public string CharacteristicsString = "AA* R:HumanFemale W:FemaleShirt1,FemalePants2,FemaleTallShoes_White, C:Hair,3=0,FF2D1010; C:Eyes,3=0,FF46FF1D;2,FFFFFFFF,9A221F1F;C:Skin,3=0,FFFFE5E6;C:Pants1,3=0,FF376AB9;C:Undies,3=2,FFFFFFFF,80BFBFBF;C:Shirt,3=0,FFFBFBFB;2,FFFFFFFF,85FFFFFF;C:Pants,3=0,FF1C1A18;C:Pants Accent,3=0,FFD39E65;2,FFFFFFFF,9A221F1F;C:Lipstick,3=0,FFFF0000;2,FFFFFFFF,92880000;C:Shirt1,3=0,FFE43737;D:height=1726;headWidth=176A;upperWeight=1335;lowerWeight=1651;legsSize=137A;belly=1B5B;noseSize=154C;noseCurve=1D4C;noseInclination=ED8;nosePosition=158B;nosePronounced=FDC;noseFlatten=1111;chinSize=1414;chinPronounced=1D16;chinPosition=160E;mandibleSize=11F8;cheekSize=19A4;lowCheekPronounced=97F;lipsSize=E64;mouthSize=1C5D;eyeRotation=228D;eyeSize=1D8D;breastSize=1;breastCleavage=1;eyeSpacing=1B07;";
     private Material[] emotionMaterials;
+    [HideInInspector] public Sprite[] emotionSprites;
     private Vector3[] avatarPositions;
     [HideInInspector] public int avatarCount;
 
@@ -41,7 +42,7 @@ public class AvatarCreation : MonoBehaviour
 
     public void InstantiateAvatars()
     {
-        CreateEmotionMaterialsAndDetermineAvatarCount();
+        CreateEmotionSpritesAndDetermineAvatarCount();
         CalculatePositions();
 
         avatars = new GameObject[avatarCount];
@@ -140,7 +141,7 @@ public class AvatarCreation : MonoBehaviour
 
     // From a local folder, load the emotion screenshots and create a material from them.
     // Store the emotion materials in an array.
-    private void CreateEmotionMaterialsAndDetermineAvatarCount()
+    private void CreateEmotionSpritesAndDetermineAvatarCount()
     {
         Texture2D[] emotionTextures = Resources.LoadAll<Texture2D>("EmotionTextures");  // Possible to load pictures from OpenBrush folder, maybe change to that
 
@@ -164,6 +165,23 @@ public class AvatarCreation : MonoBehaviour
             // Add the material to the emotion materials list
             emotionMaterials[i] = mat;
         }
+
+        // Create the sprites from the emotion textures 
+        emotionSprites = new Sprite[emotionTextures.Length];
+        for (int i = 0; i < emotionTextures.Length; i++)
+        {
+            Texture2D tex = emotionTextures[i];
+            // Convert to Sprite
+            Sprite sprite = Sprite.Create(tex, 
+                                 new Rect(0, 0, tex.width, tex.height), 
+                                 new Vector2(0.5f, 0.5f));
+                                
+            emotionSprites[i] = sprite;
+        }
+
+       
+        
+    
     }
     
 
