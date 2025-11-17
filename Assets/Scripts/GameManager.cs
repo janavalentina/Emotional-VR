@@ -64,16 +64,18 @@ public class GameManager : MonoBehaviour
 
             // Color the user's view in the current emotion for more immersion
             emotionalView.sprite = avatarCreater.emotionSprites[i];
+
+
+            // 
             
             
             // Wait until user presses the side button of the controller 
             yield return new WaitUntil(() => sideButtonCanceled);
             sideButtonCanceled = false;
-
             
             // Send user to the meditation space
             // Turn screen slowly black for a smoother transition
-            yield return StartCoroutine(VisionFade(false, 2));
+            yield return StartCoroutine(VisionFadeOut(2f));
             // Load meditation scene and wait for it to be loaded
             yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
             // Hide emotional view
@@ -89,7 +91,7 @@ public class GameManager : MonoBehaviour
             
             // Slowly let the environment fade in after the meditation
             emotionalView.gameObject.SetActive(true);
-            StartCoroutine(VisionFade(true, 2));
+            StartCoroutine(VisionFadeIn(2f));
         }
 
         // 3. Show UI Field that prepares the user for the transition to phase 3
@@ -98,39 +100,23 @@ public class GameManager : MonoBehaviour
     }
 
 
-    private IEnumerator VisionFade(bool fadeIn, float fadeDuration=3f)
+
+    private IEnumerator VisionFadeIn(float fadeDuration=3f)
     {
         float elapsed = 0f;
-
         Color fadeColor = Color.black;
-        float startAlpha;
-        float endAlpha;
-
-        if (fadeIn)
-        {
-            startAlpha = 1f;
-            endAlpha = 0f;
-        }
-        else
-        {
-            startAlpha = 0f;
-            endAlpha = 1f;
-        }
-        
 
         while (elapsed < fadeDuration)
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / fadeDuration);
-            fadeColor.a = Mathf.Lerp(startAlpha, endAlpha, t);
+            fadeColor.a = Mathf.Lerp(1, 0.1f, t);
             emotionalView.color = fadeColor;
             yield return null;
         }
-   
-   
-        if (fadeIn)
-        {
-            elapsed = 0f;
+
+        // Make the emotional view fade in too
+        elapsed = 0f;
 
             while (elapsed < fadeDuration)
             {
@@ -138,12 +124,28 @@ public class GameManager : MonoBehaviour
                 float t = Mathf.Clamp01(elapsed / fadeDuration);
 
                 // Interpolate between black and white
-                emotionalView.color = Color.Lerp(Color.black, Color.white, t);
+                fadeColor = Color.Lerp(Color.black, Color.white, t);
+                fadeColor.a = 0.1f;
+                emotionalView.color = fadeColor;
 
                 yield return null;
             }
-        }
 
+    }
+
+    private IEnumerator VisionFadeOut(float fadeDuration=3f)
+    {
+        float elapsed = 0f;
+        Color fadeColor = Color.black;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
+            fadeColor.a = Mathf.Lerp(0, 1, t);
+            emotionalView.color = fadeColor;
+            yield return null;
+        }
     }
 
     
