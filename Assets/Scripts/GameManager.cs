@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
 
     private AvatarCreater avatarCreater;
     private bool isMeditationRunning = false;
+    private UIManager uiManager;
 
 
     // Start is called before the first frame update
@@ -29,6 +30,7 @@ public class GameManager : MonoBehaviour
         avatarCreater = FindObjectOfType<AvatarCreater>();
         avatarCreater.InstantiateAvatars();
         playerInputs.Enable();
+        uiManager = FindObjectOfType<UIManager>();
     }
 
     // Update is called once per frame
@@ -66,7 +68,8 @@ public class GameManager : MonoBehaviour
             emotionalView.sprite = avatarCreater.emotionSprites[i];
 
 
-            // 
+            // Show emotion menu
+            uiManager.ShowEmotionMenu();
             
             
             // Wait until user presses the side button of the controller 
@@ -78,8 +81,9 @@ public class GameManager : MonoBehaviour
             yield return StartCoroutine(VisionFadeOut(2f));
             // Load meditation scene and wait for it to be loaded
             yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
-            // Hide emotional view
+            // Hide emotional view and emotion menu
             emotionalView.gameObject.SetActive(false);
+            uiManager.HideEmotionMenu();
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
             player.transform.position = medManager.meditationPosition.position;
