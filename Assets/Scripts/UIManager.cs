@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using System.IO;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
@@ -8,6 +10,13 @@ public class UIManager : MonoBehaviour
     public GameObject thoughtsUI;
     public GameObject bodySensUI;
     public GameObject actTendUI;
+   
+    private TMP_InputField thoughtsNotes;
+    private TMP_InputField bodySensNotes;
+    private TMP_InputField actTendNotes;
+
+    [HideInInspector] public Dictionary<string, string>[] notesPerAvatar;
+
 
     // Start is called before the first frame update
     void Start()
@@ -16,14 +25,13 @@ public class UIManager : MonoBehaviour
         thoughtsUI.SetActive(false);
         bodySensUI.SetActive(false);
         actTendUI.SetActive(false);
+
+        thoughtsNotes = thoughtsUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
+        bodySensNotes = bodySensUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
+        actTendNotes = actTendUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+   
 
 
     // If the "Finish" button is pressed on an emotion UI,
@@ -45,9 +53,17 @@ public class UIManager : MonoBehaviour
     }
 
 
-    public void StoreUserNotes()
+    // When transferring to another avatar, the user's notes are stored in list of dictionaries
+    public void StoreUserNotes(int currentAvatarIndex)
     {
-        
+        notesPerAvatar[currentAvatarIndex] = new Dictionary<string, string>();
+
+        notesPerAvatar[currentAvatarIndex]["Thoughts"] = thoughtsNotes.text;
+        thoughtsNotes.text = "";
+        notesPerAvatar[currentAvatarIndex]["Bodily Sensations"] = bodySensNotes.text;
+        bodySensNotes.text = "";
+        notesPerAvatar[currentAvatarIndex]["Action Tendencies"] = actTendNotes.text;
+        actTendNotes.text = "";
     }
 
 
@@ -75,4 +91,26 @@ public class UIManager : MonoBehaviour
         actTendUI.SetActive(true);
         emotionMenu.SetActive(false);
     }
+
+
+    // When quitting the game, the user's notes are stored in a .txt file
+    void OnApplicationQuit()
+    {
+        string path = Application.persistentDataPath + "/SavedData.txt";
+
+        using (StreamWriter writer = new StreamWriter(path))
+        {
+            foreach (var dict in notesPerAvatar)
+            {
+                foreach (var kvp in dict) // TODO: fix null reference
+                {
+                    writer.WriteLine($"{kvp.Key}: {kvp.Value}");
+                }
+                writer.WriteLine(); // blank line between entries
+            }
+        }
+
+        Debug.Log("Data saved to: " + path);
+    }
+    
 }

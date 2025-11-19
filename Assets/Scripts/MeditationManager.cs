@@ -90,10 +90,10 @@ public class MeditationManager : MonoBehaviour
         audioSource.clip = meditationClips[4];
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
-        */
+        
         // Eye closure
         audioSource.clip = meditationClips[5];
-        audioSource.Play();
+        audioSource.Play(); */
         StartCoroutine(VisionFade(false, 3));
         yield return new WaitUntil(() => !audioSource.isPlaying);
         
