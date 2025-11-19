@@ -48,8 +48,10 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator Phase2()
     {
+        // Value assignment
         bool sideButtonCanceled = false;
         playerInputs["SideButtonPress"].canceled += ctx => sideButtonCanceled = true;
+        uiManager.notesPerAvatar = new Dictionary<string, string>[avatarCreater.avatarCount];
 
         // 1. User is placed in the middle of the avatars to have a quick overview 
         // of the different perspectives (emotions) they are going to take on
@@ -60,12 +62,17 @@ public class GameManager : MonoBehaviour
         // 2. Loop: The user is embodied in every avatar and sent to the meditation space afterwards
         for (int i = 0; i < avatarCreater.avatarCount; i++)
         {
+
             // Set user's position as the current avatar position
             player.transform.position = avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position;
             player.transform.LookAt(Vector3.zero);
 
             // Color the user's view in the current emotion for more immersion
             emotionalView.sprite = avatarCreater.emotionSprites[i];
+
+            // Slowly let the environment fade in after the meditation
+            emotionalView.gameObject.SetActive(true);
+            yield return StartCoroutine(VisionFadeIn(2f));
 
 
             // Show emotion menu
@@ -77,13 +84,14 @@ public class GameManager : MonoBehaviour
             sideButtonCanceled = false;
             
             // Send user to the meditation space
-            // Turn screen slowly black for a smoother transition
-            yield return StartCoroutine(VisionFadeOut(2f));
-            // Load meditation scene and wait for it to be loaded
-            yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
             // Hide emotional view and emotion menu
             emotionalView.gameObject.SetActive(false);
             uiManager.HideEmotionMenu();
+            uiManager.StoreUserNotes(i);
+            // Turn screen slowly black for a smoother transition
+            StartCoroutine(VisionFadeOut(2f));
+            // Load meditation scene and wait for it to be loaded
+            yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
             player.transform.position = medManager.meditationPosition.position;
@@ -92,10 +100,6 @@ public class GameManager : MonoBehaviour
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
             yield return new WaitUntil(() => !isMeditationRunning);
             SceneManager.UnloadSceneAsync("Meditation");
-            
-            // Slowly let the environment fade in after the meditation
-            emotionalView.gameObject.SetActive(true);
-            StartCoroutine(VisionFadeIn(2f));
         }
 
         // 3. Show UI Field that prepares the user for the transition to phase 3
