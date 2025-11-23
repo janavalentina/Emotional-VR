@@ -13,7 +13,7 @@ public class GameManager : MonoBehaviour
         English
     }
     public Language language = Language.German;
-    public int phase = 1;
+    public float phase = 1;
     public GameObject player;
     public InputActionMap playerInputs;
     public Image emotionalView;
@@ -24,6 +24,13 @@ public class GameManager : MonoBehaviour
     private UIManager uiManager;
 
 
+    // Phase 3 variables
+    public GameObject transitionUI;
+    public GameObject ceiling;
+    private GameObject neutralAvatar;
+    private Vector3 neutralAvatarPosition;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,16 +38,22 @@ public class GameManager : MonoBehaviour
         avatarCreater.InstantiateAvatars();
         playerInputs.Enable();
         uiManager = FindObjectOfType<UIManager>();
+        neutralAvatarPosition = new Vector3(-9,4,0);
     }
 
     // Update is called once per frame
     // Keeps track of phases
     void Update()
     {
-        if (phase == 1)
+        if (phase == 2)
         {
-            phase = 2;
+            phase = 2.1f;
             StartCoroutine(Phase2());
+        }
+        else if (phase == 3)
+        {
+            phase = 3.1f;
+            StartCoroutine(Phase3());
         }
     }
 
@@ -102,9 +115,17 @@ public class GameManager : MonoBehaviour
             SceneManager.UnloadSceneAsync("Meditation");
         }
 
-        // 3. Show UI Field that prepares the user for the transition to phase 3
         
+        // Set user's position as the last avatar position
+        player.transform.position = avatarCreater.avatars[-1].GetComponentInChildren<FindMe>().transform.position;
+        player.transform.LookAt(Vector3.zero);
 
+        // Slowly let the environment fade in after the meditation
+        emotionalView.gameObject.SetActive(true);
+        yield return StartCoroutine(VisionFadeIn(2f));
+
+        // Unlock phase 3
+        phase = 3;
     }
 
 
@@ -161,6 +182,21 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator Phase3()
     {
+        // Show UI Field that prepares the user for the transition to phase 3
+
+
+        // Hide the ceiling 
+        ceiling.SetActive(false);
+
+        // Embody user in the neutral avatar
+        neutralAvatar = avatarCreater.neutralAvatar;
+        neutralAvatar.transform.position = neutralAvatarPosition;
+        neutralAvatar.transform.LookAt(Vector3.zero);
+        neutralAvatar.SetActive(true);
+
+        
+
+
         yield return null; // TODO: remove
     }
 }

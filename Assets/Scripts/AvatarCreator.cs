@@ -25,6 +25,11 @@ public class AvatarCreater : MonoBehaviour
     public bool createAvatars = false; // placeholder for a call from the GameManager
 
     [HideInInspector] public GameObject[] avatars;
+    [HideInInspector] public GameObject[] avatarNotes;
+    [HideInInspector] public GameObject neutralAvatar;
+    
+
+
 
 
     // just for debugging
@@ -45,6 +50,22 @@ public class AvatarCreater : MonoBehaviour
         CreateEmotionSpritesAndDetermineAvatarCount();
         CalculatePositions();
 
+        // Create the neutral avatar
+        neutralAvatar =  Instantiate(AvatarPrefab);
+        DynamicCharacterAvatar dca = neutralAvatar.GetComponent<DynamicCharacterAvatar>();
+
+            if (!string.IsNullOrEmpty(CharacteristicsString))
+            {
+                dca.LoadAvatarDefinition(CharacteristicsString);  // old breastSize:578, breastcleveage: 1E64
+                foreach (UMAWardrobeRecipe recipe in wardrobeItems) // TODO: does not work at the moment but maybe it is not needed anyways
+                {
+                    dca.preloadWardrobeRecipes.recipes.Add(new DynamicCharacterAvatar.WardrobeRecipeListItem(recipe));
+                }
+            }
+
+        dca.BuildCharacter(true);
+
+        // Create all the emotional avatars
         avatars = new GameObject[avatarCount];
         for (int i = 0; i < avatarCount; i++)
         {
@@ -78,7 +99,19 @@ public class AvatarCreater : MonoBehaviour
             avatar.transform.position = seatPoint.position;
             // Make the avatar face the chair's forward
             avatar.transform.LookAt(Vector3.zero);
+            // TODO: Add UI elements floating above the avatars' heads
+
         }
+
+        
+
+        // Modify the neutral avatar's collider to allow the avatar to sit correctly 
+        /*CapsuleCollider collider = neutralAvatar.GetComponent<CapsuleCollider>();
+        collider.height = 1.0f; // reduce height
+        collider.radius = 0.1f; // reduce radius
+        collider.center = new Vector3(0, 1.1f, 0); // raise center*/
+
+        neutralAvatar.SetActive(false);
     }
 
 

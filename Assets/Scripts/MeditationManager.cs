@@ -58,7 +58,7 @@ public class MeditationManager : MonoBehaviour
     {
         Camera camera = Camera.main;
         AudioSource audioSource = camera.GetComponent<AudioSource>();
-        /*   
+          
         // Opening line
         audioSource.clip = meditationClips[0];
         audioSource.Play();
@@ -93,7 +93,7 @@ public class MeditationManager : MonoBehaviour
         
         // Eye closure
         audioSource.clip = meditationClips[5];
-        audioSource.Play(); */
+        audioSource.Play(); 
         StartCoroutine(VisionFade(false, 3));
         yield return new WaitUntil(() => !audioSource.isPlaying);
         
