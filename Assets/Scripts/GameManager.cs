@@ -39,6 +39,7 @@ public class GameManager : MonoBehaviour
         playerInputs.Enable();
         uiManager = FindObjectOfType<UIManager>();
         neutralAvatarPosition = new Vector3(-9,4,0);
+        emotionalView.gameObject.SetActive(false);
     }
 
     // Update is called once per frame
