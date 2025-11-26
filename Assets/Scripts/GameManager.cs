@@ -15,7 +15,7 @@ public class GameManager : MonoBehaviour
     public Language language = Language.German;
     public float phase = 1;
     public GameObject player;
-    public InputActionMap playerInputs;
+    public InputActionMap playerInputs;  // TODO: put the bindings to a general map asset
     public Image emotionalView;
 
 

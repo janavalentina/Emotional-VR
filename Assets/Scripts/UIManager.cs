@@ -94,6 +94,7 @@ public class UIManager : MonoBehaviour
 
 
     // When quitting the game, the user's notes are stored in a .txt file
+    /*
     void OnApplicationQuit()
     {
         string path = Application.persistentDataPath + "/SavedData.txt";
@@ -111,6 +112,6 @@ public class UIManager : MonoBehaviour
         }
 
         Debug.Log("Data saved to: " + path);
-    }
+    }*/
     
 }

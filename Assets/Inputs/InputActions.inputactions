@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "InputActions",
     "maps": [
         {
@@ -9,7 +10,7 @@
                     "name": "SideButtonPress",
                     "type": "Button",
                     "id": "8d439ba2-a187-4027-8755-fcd8fb3afb6a",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -46,6 +47,34 @@
                     "processors": "",
                     "groups": "VR",
                     "action": "SideButtonPress",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "UI",
+            "id": "f8915cb2-d089-4318-a8e8-b8707e940922",
+            "actions": [
+                {
+                    "name": "UIButtonPress",
+                    "type": "Button",
+                    "id": "0d6ef651-895d-4e97-98d7-6426653df60e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "691dc71f-ba2e-45b7-a566-5c2d75eec624",
+                    "path": "<XRController>/{TriggerButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";VR",
+                    "action": "UIButtonPress",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
