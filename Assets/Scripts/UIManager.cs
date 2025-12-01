@@ -6,9 +6,14 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("Phase 2")]
+    [Tooltip("A menu to navigate different aspects of an emotion")]
     public GameObject emotionMenu;
+    [Tooltip("UI to note down thoughts")] 
     public GameObject thoughtsUI;
+    [Tooltip("UI to note down body sensations")]
     public GameObject bodySensUI;
+    [Tooltip("UI to note down action tendencies")]
     public GameObject actTendUI;
    
     private TMP_InputField thoughtsNotes;
@@ -16,6 +21,11 @@ public class UIManager : MonoBehaviour
     private TMP_InputField actTendNotes;
 
     [HideInInspector] public Dictionary<string, string>[] notesPerAvatar;
+
+    [Header("Phase 3")]
+    [Tooltip("UI to conclude the current phase and explain the next phase")]
+    public GameObject transitionUI;
+    public GameObject notesUIPrefab;
 
 
     // Start is called before the first frame update
@@ -84,12 +94,33 @@ public class UIManager : MonoBehaviour
         emotionMenu.SetActive(false);
     }
 
-    // Button displaying "Action Tendencies" on the emotion menu
+    // Conntected to button displaying "Action Tendencies" on the emotion menu
     // Lets the action tendencies task UI appear and the emotion menu disappear
     public void ShowActTendUI()
     {
         actTendUI.SetActive(true);
         emotionMenu.SetActive(false);
+    }
+
+
+
+    public void ShowTransitionUI()
+    {
+        
+    }
+
+
+    // Is called in the beginning of Phase 3
+    // Lets user notes appear above respective avatar
+    public void InstantiateNotesUIs(Vector3[] positions)
+    {
+        for (int i = 0; i < positions.Length; i++)
+        {
+            GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 3, 0), Quaternion.identity);
+            notesUI.GetComponent<Canvas>().worldCamera = Camera.main;
+            TextMeshPro notes = notesUI.GetComponentInChildren<TextMeshPro>();
+            //notes.text = notesPerAvatar[i]["Thoughts"] + notesPerAvatar[i]["Bodily Sensations"] + notesPerAvatar[i]["Action Tendencies"];
+        }
     }
 
 

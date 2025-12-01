@@ -791,7 +791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   language: 0
-  phase: 2
+  phase: 3
   player: {fileID: 2253300920437408457}
   playerInputs:
     m_Name: Player Inputs
@@ -824,7 +824,6 @@ MonoBehaviour:
       m_Action: SideButtonPress
       m_Flags: 0
   emotionalView: {fileID: 2030496295}
-  transitionUI: {fileID: 0}
   ceiling: {fileID: 2009595839329633106}
 --- !u!4 &191691420
 Transform:
@@ -4627,6 +4626,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIFollowCamera
   maxDistance: 2
   uiDistance: 1
+  inPlace: 0
 --- !u!1 &1037491065
 GameObject:
   m_ObjectHideFlags: 0
@@ -5939,6 +5939,8 @@ MonoBehaviour:
   thoughtsUI: {fileID: 1290557867}
   bodySensUI: {fileID: 1687413140}
   actTendUI: {fileID: 240488419}
+  transitionUI: {fileID: 0}
+  notesUIPrefab: {fileID: 7842530292652532643, guid: de765de5cc4615b4b93635bc79b5838c, type: 3}
 --- !u!4 &1471309371
 Transform:
   m_ObjectHideFlags: 0
@@ -7263,10 +7265,10 @@ MonoBehaviour:
 
 '
   emotionSprites: []
+  seatPositions: []
   avatarCount: 0
   createAvatars: 0
   avatars: []
-  avatarNotes: []
   neutralAvatar: {fileID: 0}
 --- !u!4 &1941957398
 Transform:
@@ -9127,6 +9129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxDistance: 2
   uiDistance: 1
+  inPlace: 0
 --- !u!114 &2144262495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9868,7 +9871,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Mediator: {fileID: 6103561552145162943}
   m_TransformationPriority: 10
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_UseLocalSpaceGravity: 1
   m_TerminalVelocity: 90
   m_GravityAccelerationModifier: 1
@@ -44953,6 +44956,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIFollowCamera
   maxDistance: 5
   uiDistance: 1
+  inPlace: 0
 --- !u!1 &4737455057317295827
 GameObject:
   m_ObjectHideFlags: 0

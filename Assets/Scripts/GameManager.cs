@@ -25,19 +25,22 @@ public class GameManager : MonoBehaviour
 
 
     // Phase 3 variables
-    public GameObject transitionUI;
     public GameObject ceiling;
     private GameObject neutralAvatar;
     private Vector3 neutralAvatarPosition;
 
 
+    // Debug
+    private Coroutine coroutinePhase2;
+
+
     // Start is called before the first frame update
     void Start()
     {
-        avatarCreater = FindObjectOfType<AvatarCreater>();
+        avatarCreater = FindFirstObjectByType<AvatarCreater>();
         avatarCreater.InstantiateAvatars();
         playerInputs.Enable();
-        uiManager = FindObjectOfType<UIManager>();
+        uiManager = FindFirstObjectByType<UIManager>();
         neutralAvatarPosition = new Vector3(-9,4,0);
         emotionalView.gameObject.SetActive(false);
     }
@@ -49,7 +52,7 @@ public class GameManager : MonoBehaviour
         if (phase == 2)
         {
             phase = 2.1f;
-            StartCoroutine(Phase2());
+            coroutinePhase2 = StartCoroutine(Phase2());
         }
         else if (phase == 3)
         {
@@ -66,6 +69,7 @@ public class GameManager : MonoBehaviour
         bool sideButtonCanceled = false;
         playerInputs["SideButtonPress"].canceled += ctx => sideButtonCanceled = true;
         uiManager.notesPerAvatar = new Dictionary<string, string>[avatarCreater.avatarCount];
+
 
         // 1. User is placed in the middle of the avatars to have a quick overview 
         // of the different perspectives (emotions) they are going to take on
@@ -167,6 +171,7 @@ public class GameManager : MonoBehaviour
     {
         float elapsed = 0f;
         Color fadeColor = Color.black;
+        emotionalView.gameObject.SetActive(true);
 
         while (elapsed < fadeDuration)
         {
@@ -183,21 +188,52 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator Phase3()
     {
-        // Show UI Field that prepares the user for the transition to phase 3
+        // Debug 
+        uiManager.HideEmotionMenu();
+        if(coroutinePhase2 != null) StopCoroutine(coroutinePhase2);
 
+        // Value assignment
+        bool sideButtonCanceled = false;
+        playerInputs["SideButtonPress"].canceled += ctx => sideButtonCanceled = true;
+
+        // Show UI Field that prepares the user for the transition to phase 3
+        uiManager.ShowTransitionUI();
 
         // Hide the ceiling 
         ceiling.SetActive(false);
 
         // Embody user in the neutral avatar
-        neutralAvatar = avatarCreater.neutralAvatar;
-        neutralAvatar.transform.position = neutralAvatarPosition;
-        neutralAvatar.transform.LookAt(Vector3.zero);
-        neutralAvatar.SetActive(true);
+        //neutralAvatar = avatarCreater.neutralAvatar;
+        //neutralAvatar.transform.position = neutralAvatarPosition;
+        //neutralAvatar.transform.LookAt(Vector3.zero);
+        //neutralAvatar.SetActive(true);
+        player.transform.position = neutralAvatarPosition;
+        player.transform.LookAt(Vector3.zero);
+
+        // Let user notes appear
+        uiManager.InstantiateNotesUIs(avatarCreater.seatPositions);
+
+        // Play a meditation?
 
         
 
+        // When user presses the side button, the floating animation starts 
+        yield return new WaitUntil(() => sideButtonCanceled);
+        sideButtonCanceled = false;
+        float elapsed = 0f;
+        float duration = 3f;
+        float upwardSpeed = 1.5f;
 
-        yield return null; // TODO: remove
+        while (elapsed < duration)
+        {
+            player.GetComponent<CharacterController>().Move(Vector3.up * upwardSpeed * Time.deltaTime);
+            //player.transform.Translate(Vector3.up * upwardSpeed * Time.deltaTime);
+            elapsed += Time.deltaTime;
+            yield return null; // wait until next frame
+        }
+
+        // Let vision fade out slowly
+        Debug.Log("should fade out now");
+        StartCoroutine(VisionFadeOut(2f));
     }
 }
