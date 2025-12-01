@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class UIFollowCamera : MonoBehaviour
 {
-    public float maxDistance = 5f;      // Distance threshold
-    public float uiDistance = 2f;       // How far in front of the camera to place the UI
+    public float maxDistance = 2f;      // Distance threshold
+    public float uiDistance = 1f;       // How far in front of the camera to place the UI
+    [Tooltip("Should the UI stay in place or stalk the camera?")] 
+    public bool inPlace = false;
 
     private Transform cameraTransform;
 
@@ -16,13 +18,16 @@ public class UIFollowCamera : MonoBehaviour
     {
         if (cameraTransform == null) return;
 
-        // Measure distance between camera and UI
-        float distance = Vector3.Distance(cameraTransform.position, transform.position);
-
-        if (distance > maxDistance)
+        if (!inPlace)
         {
-            // Move UI in front of camera
-            transform.position = cameraTransform.position + cameraTransform.forward * uiDistance;
+            // Measure distance between camera and UI
+            float distance = Vector3.Distance(cameraTransform.position, transform.position);
+
+            if (distance > maxDistance)
+            {
+                // Move UI in front of camera
+                transform.position = cameraTransform.position + cameraTransform.forward * uiDistance;
+            }
         }
 
         // Make UI face the camera

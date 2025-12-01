@@ -18,14 +18,13 @@ public class AvatarCreater : MonoBehaviour
     public string CharacteristicsString = "AA* R:HumanFemale W:FemaleShirt1,FemalePants2,FemaleTallShoes_White, C:Hair,3=0,FF2D1010; C:Eyes,3=0,FF46FF1D;2,FFFFFFFF,9A221F1F;C:Skin,3=0,FFFFE5E6;C:Pants1,3=0,FF376AB9;C:Undies,3=2,FFFFFFFF,80BFBFBF;C:Shirt,3=0,FFFBFBFB;2,FFFFFFFF,85FFFFFF;C:Pants,3=0,FF1C1A18;C:Pants Accent,3=0,FFD39E65;2,FFFFFFFF,9A221F1F;C:Lipstick,3=0,FFFF0000;2,FFFFFFFF,92880000;C:Shirt1,3=0,FFE43737;D:height=1726;headWidth=176A;upperWeight=1335;lowerWeight=1651;legsSize=137A;belly=1B5B;noseSize=154C;noseCurve=1D4C;noseInclination=ED8;nosePosition=158B;nosePronounced=FDC;noseFlatten=1111;chinSize=1414;chinPronounced=1D16;chinPosition=160E;mandibleSize=11F8;cheekSize=19A4;lowCheekPronounced=97F;lipsSize=E64;mouthSize=1C5D;eyeRotation=228D;eyeSize=1D8D;breastSize=1;breastCleavage=1;eyeSpacing=1B07;";
     private Material[] emotionMaterials;
     [HideInInspector] public Sprite[] emotionSprites;
-    private Vector3[] avatarPositions;
+    [HideInInspector] public Vector3[] seatPositions;
     [HideInInspector] public int avatarCount;
 
     // TODO: remove placeholders
     public bool createAvatars = false; // placeholder for a call from the GameManager
 
     [HideInInspector] public GameObject[] avatars;
-    [HideInInspector] public GameObject[] avatarNotes;
     [HideInInspector] public GameObject neutralAvatar;
     
 
@@ -90,7 +89,7 @@ public class AvatarCreater : MonoBehaviour
 
             // Instantiate a chair for the avatar to sit on
             GameObject chair = GameObject.Instantiate(ChairPrefab);
-            chair.transform.position = avatarPositions[i];
+            chair.transform.position = seatPositions[i];
             // Make the chair face towards the center
             chair.transform.LookAt(Vector3.zero);
             //chair.transform.Rotate(new Vector3(0, 90, 0));
@@ -222,7 +221,7 @@ public class AvatarCreater : MonoBehaviour
     private void CalculatePositions()
     {
         float radius = 4f;
-        avatarPositions = new Vector3[avatarCount];
+        seatPositions = new Vector3[avatarCount];
 
         for (int i = 0; i < avatarCount; i++)
         {
@@ -235,7 +234,7 @@ public class AvatarCreater : MonoBehaviour
             Vector3 position = new Vector3(x, 0, z);
 
             // Store in array
-            avatarPositions[i] = position;
+            seatPositions[i] = position;
         }
     }
 }
