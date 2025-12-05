@@ -35,6 +35,7 @@ public class UIManager : MonoBehaviour
         thoughtsUI.SetActive(false);
         bodySensUI.SetActive(false);
         actTendUI.SetActive(false);
+        transitionUI.SetActive(false);
 
         thoughtsNotes = thoughtsUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         bodySensNotes = bodySensUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
@@ -106,7 +107,13 @@ public class UIManager : MonoBehaviour
 
     public void ShowTransitionUI()
     {
-        
+        transitionUI.SetActive(true);
+    }
+
+
+    public void HideTransitionUI()
+    {
+        transitionUI.SetActive(false);
     }
 
 

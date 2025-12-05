@@ -199,6 +199,9 @@ public class GameManager : MonoBehaviour
         // Show UI Field that prepares the user for the transition to phase 3
         uiManager.ShowTransitionUI();
 
+        // Wait until user presses the start/go button 
+        yield return new WaitUntil(() => phase == 3.2f);
+
         // Hide the ceiling 
         ceiling.SetActive(false);
 
@@ -235,5 +238,11 @@ public class GameManager : MonoBehaviour
         // Let vision fade out slowly
         Debug.Log("should fade out now");
         StartCoroutine(VisionFadeOut(2f));
+    }
+
+
+    public void Next()
+    {
+        phase += 0.1f;
     }
 }
