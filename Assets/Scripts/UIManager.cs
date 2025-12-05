@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("Beginning")]
+    [Tooltip("Game instruction")]
+    public GameObject prePhaseInstruction;
+
     [Header("Phase 2")]
     [Tooltip("A menu to navigate different aspects of an emotion")]
     public GameObject emotionMenu;
@@ -31,6 +35,7 @@ public class UIManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //prePhaseInstruction.SetActive(false);
         emotionMenu.SetActive(false);
         thoughtsUI.SetActive(false);
         bodySensUI.SetActive(false);
@@ -64,17 +69,21 @@ public class UIManager : MonoBehaviour
     }
 
 
-    // When transferring to another avatar, the user's notes are stored in list of dictionaries
+    // When transferring to another avatar, the user's notes are stored in a list of dictionaries
     public void StoreUserNotes(int currentAvatarIndex)
     {
-        notesPerAvatar[currentAvatarIndex] = new Dictionary<string, string>();
+        Dictionary<string, string> dic = new Dictionary<string, string>();
 
-        notesPerAvatar[currentAvatarIndex]["Thoughts"] = thoughtsNotes.text;
+        dic["Thoughts"] = thoughtsNotes.text;
+        dic["Bodily Sensations"] = bodySensNotes.text;
+        dic["Action Tendencies"] = actTendNotes.text;
+
+        // Reset the input field text
         thoughtsNotes.text = "";
-        notesPerAvatar[currentAvatarIndex]["Bodily Sensations"] = bodySensNotes.text;
         bodySensNotes.text = "";
-        notesPerAvatar[currentAvatarIndex]["Action Tendencies"] = actTendNotes.text;
         actTendNotes.text = "";
+
+        notesPerAvatar[currentAvatarIndex] = dic;
     }
 
 
@@ -121,12 +130,26 @@ public class UIManager : MonoBehaviour
     // Lets user notes appear above respective avatar
     public void InstantiateNotesUIs(Vector3[] positions)
     {
+        // Debug
+        if (notesPerAvatar == null)
+        {
+            notesPerAvatar = new Dictionary<string, string>[positions.Length];
+            for (int j = 0; j < notesPerAvatar.Length; j++)
+            {
+                notesPerAvatar[j] = new Dictionary<string, string>();
+                notesPerAvatar[j]["Thoughts"] = "debugThoughts";
+                notesPerAvatar[j]["Bodily Sensations"] = "debugBodSens";
+                notesPerAvatar[j]["Action Tendencies"] = "debugActTend";
+            }
+        }
+        // Debug end
+
         for (int i = 0; i < positions.Length; i++)
         {
             GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 3, 0), Quaternion.identity);
             notesUI.GetComponent<Canvas>().worldCamera = Camera.main;
-            TextMeshPro notes = notesUI.GetComponentInChildren<TextMeshPro>();
-            //notes.text = notesPerAvatar[i]["Thoughts"] + notesPerAvatar[i]["Bodily Sensations"] + notesPerAvatar[i]["Action Tendencies"];
+            TextMeshProUGUI notes = notesUI.GetComponentInChildren<TextMeshProUGUI>();
+            notes.text = notesPerAvatar[i]["Thoughts"] + notesPerAvatar[i]["Bodily Sensations"] + notesPerAvatar[i]["Action Tendencies"];
         }
     }
 
