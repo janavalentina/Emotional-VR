@@ -74,8 +74,8 @@ public class GameManager : MonoBehaviour
         // 1. User is placed in the middle of the avatars to have a quick overview 
         // of the different perspectives (emotions) they are going to take on
         // TODO: (Once clicked on the side button of the controller, they are sent to the meditation space?)
-        yield return new WaitUntil(() => sideButtonCanceled);
-        sideButtonCanceled = false;
+        //yield return new WaitUntil(() => sideButtonCanceled);
+        //sideButtonCanceled = false;
 
         // 2. Loop: The user is embodied in every avatar and sent to the meditation space afterwards
         for (int i = 0; i < avatarCreater.avatarCount; i++)
@@ -95,10 +95,14 @@ public class GameManager : MonoBehaviour
 
             // Show emotion menu
             uiManager.ShowEmotionMenu();
+
+            // //
+            // User is reflecting on emotion
+            // //
             
-            
-            // Wait until user presses the side button of the controller 
-            yield return new WaitUntil(() => sideButtonCanceled);
+            // Wait until user presses the next button emotion menu 
+            float currentPhase = phase;
+            yield return new WaitUntil(() => currentPhase < phase);
             sideButtonCanceled = false;
             
             // Send user to the meditation space
@@ -108,7 +112,7 @@ public class GameManager : MonoBehaviour
             uiManager.StoreUserNotes(i);
             // Turn screen slowly black for a smoother transition
             StartCoroutine(VisionFadeOut(2f));
-            // Load meditation scene and wait for it to be loaded
+            /*// Load meditation scene and wait for it to be loaded
             yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
@@ -117,17 +121,19 @@ public class GameManager : MonoBehaviour
             isMeditationRunning = true;
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
             yield return new WaitUntil(() => !isMeditationRunning);
-            SceneManager.UnloadSceneAsync("Meditation");
+            SceneManager.UnloadSceneAsync("Meditation");*/
         }
 
         
         // Set user's position as the last avatar position
-        player.transform.position = avatarCreater.avatars[-1].GetComponentInChildren<FindMe>().transform.position;
+        player.transform.position = avatarCreater.avatars[avatarCreater.avatarCount-1].GetComponentInChildren<FindMe>().transform.position;
         player.transform.LookAt(Vector3.zero);
 
         // Slowly let the environment fade in after the meditation
+        emotionalView.sprite = null;
         emotionalView.gameObject.SetActive(true);
         yield return StartCoroutine(VisionFadeIn(2f));
+        emotionalView.gameObject.SetActive(false);
 
         // Unlock phase 3
         phase = 3;
@@ -190,6 +196,7 @@ public class GameManager : MonoBehaviour
     {
         // Debug 
         uiManager.HideEmotionMenu();
+        emotionalView.gameObject.SetActive(false);
         if(coroutinePhase2 != null) StopCoroutine(coroutinePhase2);
 
         // Value assignment
@@ -200,7 +207,7 @@ public class GameManager : MonoBehaviour
         uiManager.ShowTransitionUI();
 
         // Wait until user presses the start/go button 
-        yield return new WaitUntil(() => phase == 3.2f);
+        yield return new WaitUntil(() => Mathf.Abs(phase - 3.2f) < 0.001f);  // account for float rounding errors
 
         // Hide the ceiling 
         ceiling.SetActive(false);
@@ -230,13 +237,11 @@ public class GameManager : MonoBehaviour
         while (elapsed < duration)
         {
             player.GetComponent<CharacterController>().Move(Vector3.up * upwardSpeed * Time.deltaTime);
-            //player.transform.Translate(Vector3.up * upwardSpeed * Time.deltaTime);
             elapsed += Time.deltaTime;
             yield return null; // wait until next frame
         }
 
         // Let vision fade out slowly
-        Debug.Log("should fade out now");
         StartCoroutine(VisionFadeOut(2f));
     }
 
