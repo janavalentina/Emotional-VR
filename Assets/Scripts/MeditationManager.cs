@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class MeditationManager : MonoBehaviour
 {
@@ -9,8 +10,11 @@ public class MeditationManager : MonoBehaviour
     public AudioSource[] backgroundAudioSources;
     public Transform meditationPosition;
     public Image visionFilter;
+    public Canvas visionFilterCanvas;
+    [Tooltip("Objects that have to be deactivated, when this scene is loaded from another scene")]
+    public GameObject objectsToActivate;
 
-    // For debugging purposes only
+    [Header("For debugging purposes only")]
     public bool startMeditation = false;
     public bool stopMeditation = false;
     private IEnumerator meditationCoroutine;
@@ -18,19 +22,30 @@ public class MeditationManager : MonoBehaviour
 
     void Start()
     {
+        // Make the screen black in the beginning
+        Color c = visionFilter.color;
+        c.a = 1;
+        visionFilter.color = c;
+
+        // Check if this is the only scene loaded
+        if (SceneManager.sceneCount == 1)
+        {
+            objectsToActivate.SetActive(true);
+            // Start the meditation immediately
+            StartCoroutine(StartMeditation());
+        }
+
+        // Assign main camera to vision filter canvas
+        visionFilterCanvas.worldCamera = Camera.main;
+        visionFilterCanvas.planeDistance = 1;
+
         foreach (AudioSource audioSource in backgroundAudioSources)
         {
             audioSource.volume = 0;
             audioSource.Play();
             // Begin fade-in
             StartCoroutine(AudioFadeIn(audioSource));
-        }
-
-        // Make the screen black in the beginning
-        Color c = visionFilter.color;
-        c.a = 1;
-        visionFilter.color = c;
-
+        } 
     }
    
 
@@ -54,10 +69,9 @@ public class MeditationManager : MonoBehaviour
         }
     }
 
-    public IEnumerator StartMeditation(System.Action onComplete)
+    public IEnumerator StartMeditation(System.Action onComplete = null)
     {
-        Camera camera = Camera.main;
-        AudioSource audioSource = camera.GetComponent<AudioSource>();
+        AudioSource audioSource = Camera.main.GetComponent<AudioSource>();
           
         // Opening line
         audioSource.clip = meditationClips[0];
@@ -73,7 +87,7 @@ public class MeditationManager : MonoBehaviour
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
         yield return new WaitForSeconds(15f);
-        
+        /*
         // Auditory grounding
         audioSource.clip = meditationClips[2];
         audioSource.Play();
@@ -89,7 +103,7 @@ public class MeditationManager : MonoBehaviour
         // Closing transition
         audioSource.clip = meditationClips[4];
         audioSource.Play();
-        yield return new WaitUntil(() => !audioSource.isPlaying);
+        yield return new WaitUntil(() => !audioSource.isPlaying);*/
         
         // Eye closure
         audioSource.clip = meditationClips[5];
@@ -97,8 +111,8 @@ public class MeditationManager : MonoBehaviour
         StartCoroutine(VisionFade(false, 3));
         yield return new WaitUntil(() => !audioSource.isPlaying);
         
-        // Let the GameManager script know that the coroutine has finished
-        onComplete?.Invoke(); 
+        // Let the calling function know that the coroutine has finished
+        if (onComplete != null) onComplete?.Invoke(); 
     }
 
 
