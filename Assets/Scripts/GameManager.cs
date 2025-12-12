@@ -105,15 +105,16 @@ public class GameManager : MonoBehaviour
             yield return new WaitUntil(() => currentPhase < phase);
             sideButtonCanceled = false;
             
-            // Send user to the meditation space
-            // Hide emotional view and emotion menu
-            emotionalView.gameObject.SetActive(false);
+            /// Send user to the meditation space
+            // Hide emotion menu and store the user notes for this avatar/perspective
             uiManager.HideEmotionMenu();
             uiManager.StoreUserNotes(i);
             // Turn screen slowly black for a smoother transition
-            StartCoroutine(VisionFadeOut(2f));
-            /*// Load meditation scene and wait for it to be loaded
-            yield return SceneManager.LoadSceneAsync("Meditation", LoadSceneMode.Additive);
+            yield return StartCoroutine(VisionFadeOut(2f));
+            // Load meditation scene and wait for it to be loaded
+            yield return SceneManager.LoadSceneAsync("Meditation Island", LoadSceneMode.Additive);
+            // Hide emotional view
+            emotionalView.gameObject.SetActive(false);
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
             player.transform.position = medManager.meditationPosition.position;
@@ -121,7 +122,7 @@ public class GameManager : MonoBehaviour
             isMeditationRunning = true;
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
             yield return new WaitUntil(() => !isMeditationRunning);
-            SceneManager.UnloadSceneAsync("Meditation");*/
+            SceneManager.UnloadSceneAsync("Meditation Island");
         }
 
         
@@ -145,6 +146,7 @@ public class GameManager : MonoBehaviour
     {
         float elapsed = 0f;
         Color fadeColor = Color.black;
+        emotionalView.gameObject.SetActive(true);
 
         while (elapsed < fadeDuration)
         {
