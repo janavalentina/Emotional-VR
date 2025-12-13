@@ -8,7 +8,7 @@ public class UIManager : MonoBehaviour
 {
     [Header("Beginning")]
     [Tooltip("Game instruction")]
-    public GameObject prePhaseInstruction;
+    public GameObject beginningInstructionUI;
 
     [Header("Phase 2")]
     [Tooltip("A menu to navigate different aspects of an emotion")]
@@ -19,7 +19,9 @@ public class UIManager : MonoBehaviour
     public GameObject bodySensUI;
     [Tooltip("UI to note down action tendencies")]
     public GameObject actTendUI;
-   
+
+    // Variables for user notes
+    private TMP_InputField emotionName;
     private TMP_InputField thoughtsNotes;
     private TMP_InputField bodySensNotes;
     private TMP_InputField actTendNotes;
@@ -42,6 +44,7 @@ public class UIManager : MonoBehaviour
         actTendUI.SetActive(false);
         transitionUI.SetActive(false);
 
+        emotionName = emotionMenu.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         thoughtsNotes = thoughtsUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         bodySensNotes = bodySensUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         actTendNotes = actTendUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
@@ -74,11 +77,13 @@ public class UIManager : MonoBehaviour
     {
         Dictionary<string, string> dic = new Dictionary<string, string>();
 
+        dic["Emotion Name"] = emotionName.text;
         dic["Thoughts"] = thoughtsNotes.text;
         dic["Bodily Sensations"] = bodySensNotes.text;
         dic["Action Tendencies"] = actTendNotes.text;
 
         // Reset the input field text
+        emotionName.text = "";
         thoughtsNotes.text = "";
         bodySensNotes.text = "";
         actTendNotes.text = "";
