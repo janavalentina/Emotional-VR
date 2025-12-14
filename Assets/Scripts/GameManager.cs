@@ -49,9 +49,14 @@ public class GameManager : MonoBehaviour
     // Keeps track of phases
     void Update()
     {
-        if (phase == 2)
+        if (phase < 2)
         {
-            phase = 2.1f;
+            phase = 2;
+            uiManager.ShowBeginningInstruction();
+        }
+        else if (phase == 2.1f)
+        {
+            phase = 2.2f;
             coroutinePhase2 = StartCoroutine(Phase2());
         }
         else if (phase == 3)
@@ -100,7 +105,7 @@ public class GameManager : MonoBehaviour
             // User is reflecting on emotion
             // //
             
-            // Wait until user presses the next button emotion menu 
+            // Wait until user presses the "next" button on the emotion menu 
             float currentPhase = phase;
             yield return new WaitUntil(() => currentPhase < phase);
             sideButtonCanceled = false;
@@ -209,7 +214,8 @@ public class GameManager : MonoBehaviour
         uiManager.ShowTransitionUI();
 
         // Wait until user presses the start/go button 
-        yield return new WaitUntil(() => Mathf.Abs(phase - 3.2f) < 0.001f);  // account for float rounding errors
+        float currentPhase = phase;
+        yield return new WaitUntil(() => currentPhase < phase);
 
         // Hide the ceiling 
         ceiling.SetActive(false);
