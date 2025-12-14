@@ -37,7 +37,7 @@ public class UIManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //prePhaseInstruction.SetActive(false);
+        beginningInstructionUI.SetActive(false);
         emotionMenu.SetActive(false);
         thoughtsUI.SetActive(false);
         bodySensUI.SetActive(false);
@@ -51,6 +51,11 @@ public class UIManager : MonoBehaviour
     }
 
    
+
+   public void ShowBeginningInstruction()
+    {
+        beginningInstructionUI.SetActive(true);
+    }
 
 
     // If the "Finish" button is pressed on an emotion UI,
@@ -142,6 +147,7 @@ public class UIManager : MonoBehaviour
             for (int j = 0; j < notesPerAvatar.Length; j++)
             {
                 notesPerAvatar[j] = new Dictionary<string, string>();
+                notesPerAvatar[j]["Emotion Name"] = "debug name";
                 notesPerAvatar[j]["Thoughts"] = "debugThoughts";
                 notesPerAvatar[j]["Bodily Sensations"] = "debugBodSens";
                 notesPerAvatar[j]["Action Tendencies"] = "debugActTend";
@@ -152,9 +158,12 @@ public class UIManager : MonoBehaviour
         for (int i = 0; i < positions.Length; i++)
         {
             GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 3, 0), Quaternion.identity);
-            notesUI.GetComponent<Canvas>().worldCamera = Camera.main;
+            notesUI.GetComponentInChildren<Canvas>().worldCamera = Camera.main;
             TextMeshProUGUI notes = notesUI.GetComponentInChildren<TextMeshProUGUI>();
-            notes.text = notesPerAvatar[i]["Thoughts"] + notesPerAvatar[i]["Bodily Sensations"] + notesPerAvatar[i]["Action Tendencies"];
+            notes.text = "<b>" + notesPerAvatar[i]["Emotion Name"] + "</b>\n"
+            + "<b>Thoughts: </b>" + notesPerAvatar[i]["Thoughts"] 
+            + "\n<b>Bodily Sensations: </b>" + notesPerAvatar[i]["Bodily Sensations"] 
+            + "\n<b>Action Tendencies: </b>" + notesPerAvatar[i]["Action Tendencies"];
         }
     }
 
