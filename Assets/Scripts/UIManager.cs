@@ -157,7 +157,7 @@ public class UIManager : MonoBehaviour
 
         for (int i = 0; i < positions.Length; i++)
         {
-            GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 3, 0), Quaternion.identity);
+            GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 4, 0), Quaternion.identity);
             notesUI.GetComponentInChildren<Canvas>().worldCamera = Camera.main;
             TextMeshProUGUI notes = notesUI.GetComponentInChildren<TextMeshProUGUI>();
             notes.text = "<b>" + notesPerAvatar[i]["Emotion Name"] + "</b>\n"

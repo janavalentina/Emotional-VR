@@ -793,6 +793,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &84168430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1236,7 +1237,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   language: 0
-  phase: 3
+  phase: 0
   player: {fileID: 2253300920437408457}
   playerInputs:
     m_Name: Player Inputs
@@ -1255,6 +1256,14 @@ MonoBehaviour:
     - m_Name: 
       m_Id: d5525f7f-886e-4b26-ad7b-4859984cc071
       m_Path: <Keyboard>/tab
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: SideButtonPress
+      m_Flags: 0
+    - m_Name: 
+      m_Id: f97fb2e9-dab8-473e-9818-8ffc5427b7c5
+      m_Path: <XRController>/{GripButton}
       m_Interactions: 
       m_Processors: 
       m_Groups: 
@@ -1351,6 +1360,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &221163643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1696,6 +1706,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 1
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &240185584
 GameObject:
   m_ObjectHideFlags: 0
@@ -1928,6 +1939,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 1
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &240488424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3331,6 +3343,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &431943406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4198,6 +4211,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &550348952
 GameObject:
   m_ObjectHideFlags: 0
@@ -4798,6 +4812,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &593820238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7411,6 +7426,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &1037491065
 GameObject:
   m_ObjectHideFlags: 0
@@ -8009,6 +8025,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 1
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1290557872
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8397,6 +8414,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 1
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1307524301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8802,6 +8820,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1356945412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9246,6 +9265,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1632133511
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9869,6 +9889,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 1
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &1687413145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10370,6 +10391,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 1
+  adjustPosition: {x: 0, y: -1, z: 0}
 --- !u!114 &1728552300
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13842,7 +13864,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2144262489}
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 1.268}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.001, y: 0.001, z: 0.001}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -13855,7 +13877,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 20.7, y: 0.649}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 800, y: 600}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2144262494
@@ -13873,6 +13895,7 @@ MonoBehaviour:
   maxDistance: 2
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &2144262495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27656,8 +27679,8 @@ MonoBehaviour:
   m_Camera: {fileID: 617612919741864851}
   m_OriginBaseGameObject: {fileID: 2253300920437408457}
   m_CameraFloorOffsetObject: {fileID: 617612919921215414}
-  m_RequestedTrackingOriginMode: 0
-  m_CameraYOffset: 1.36144
+  m_RequestedTrackingOriginMode: 1
+  m_CameraYOffset: 0
 --- !u!65 &1792055642110848931
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -30878,7 +30901,7 @@ Transform:
   m_GameObject: {fileID: 2253300920437408457}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -49700,6 +49723,7 @@ MonoBehaviour:
   maxDistance: 5
   uiDistance: 1
   inPlace: 0
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!1 &4737455057317295827
 GameObject:
   m_ObjectHideFlags: 0
@@ -65540,10 +65564,10 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1.36144
+  m_Height: 0.1
   m_Radius: 0.1
   m_SlopeLimit: 45
-  m_StepOffset: 0.5
+  m_StepOffset: 0.1
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.76072, z: 0}

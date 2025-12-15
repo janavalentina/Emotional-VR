@@ -41,7 +41,7 @@ public class GameManager : MonoBehaviour
         avatarCreater.InstantiateAvatars();
         playerInputs.Enable();
         uiManager = FindFirstObjectByType<UIManager>();
-        neutralAvatarPosition = new Vector3(-9,4,0);
+        neutralAvatarPosition = new Vector3(-8.5f,5,0);
         emotionalView.gameObject.SetActive(false);
     }
 
@@ -87,8 +87,12 @@ public class GameManager : MonoBehaviour
         {
 
             // Set user's position as the current avatar position
-            player.transform.position = avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position;
+            player.transform.position = avatarCreater.avatars[i].transform.position;    //avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position;
             player.transform.LookAt(Vector3.zero);
+            player.transform.position = player.transform.position + new Vector3(0,2,0);
+            player.transform.position += player.transform.forward * 0.4f;
+            Debug.Log(" Position: " + avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position);
+            //Debug.Log("Actual Position: " + avatarCreater.avatars[i].transform.position);
 
             // Color the user's view in the current emotion for more immersion
             emotionalView.sprite = avatarCreater.emotionSprites[i];
@@ -122,7 +126,7 @@ public class GameManager : MonoBehaviour
             emotionalView.gameObject.SetActive(false);
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
-            player.transform.position = medManager.meditationPosition.position;
+            player.transform.position = medManager.meditationPosition.position + new Vector3(0,1,0);
             player.transform.rotation = medManager.meditationPosition.rotation;
             isMeditationRunning = true;
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
@@ -239,7 +243,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => sideButtonCanceled);
         sideButtonCanceled = false;
         float elapsed = 0f;
-        float duration = 3f;
+        float duration = 5f;
         float upwardSpeed = 1.5f;
 
         while (elapsed < duration)
