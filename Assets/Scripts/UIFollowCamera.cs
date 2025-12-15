@@ -6,6 +6,7 @@ public class UIFollowCamera : MonoBehaviour
     public float uiDistance = 1f;       // How far in front of the camera to place the UI
     [Tooltip("Should the UI stay in place or stalk the camera?")] 
     public bool inPlace = false;
+    public Vector3 adjustPosition;
 
     private Transform cameraTransform;
 
@@ -26,7 +27,7 @@ public class UIFollowCamera : MonoBehaviour
             if (distance > maxDistance)
             {
                 // Move UI in front of camera
-                transform.position = cameraTransform.position + cameraTransform.forward * uiDistance;
+                transform.position = cameraTransform.position + cameraTransform.forward * uiDistance + adjustPosition;
             }
         }
 
