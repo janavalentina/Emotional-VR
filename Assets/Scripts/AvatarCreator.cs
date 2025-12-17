@@ -30,15 +30,11 @@ public class AvatarCreater : MonoBehaviour
 
 
 
-
-    // just for debugging
-    // Update is called once per frame
-    void Update()
+    public void ShowAvatars()
     {
-        if (createAvatars)
+        foreach (GameObject avatar in avatars)
         {
-            createAvatars = false;
-            InstantiateAvatars();
+            avatar.SetActive(true);
         }
     }
 
@@ -100,6 +96,8 @@ public class AvatarCreater : MonoBehaviour
             avatar.transform.LookAt(Vector3.zero);
             // TODO: Add UI elements floating above the avatars' heads
 
+            // Make avatars invisible in the beginning
+            avatar.SetActive(false);
         }
 
         

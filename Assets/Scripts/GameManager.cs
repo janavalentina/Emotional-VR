@@ -7,12 +7,6 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public enum Language // Create an enum to make a dropdown list in the editor
-    {
-        German,
-        English
-    }
-    public Language language = Language.German;
     public float phase = 1;
     public GameObject player;
     public InputActionMap playerInputs;  // TODO: put the bindings to a general map asset
@@ -51,8 +45,9 @@ public class GameManager : MonoBehaviour
     {
         if (phase < 2)
         {
-            phase = 2;
+            phase = 2f;
             uiManager.ShowBeginningInstruction();
+            avatarCreater.ShowAvatars();
         }
         else if (phase == 2.1f)
         {
