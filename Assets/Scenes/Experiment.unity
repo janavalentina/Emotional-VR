@@ -1236,7 +1236,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee5213a42604f3642936082f507470e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  language: 0
   phase: 0
   player: {fileID: 2253300920437408457}
   playerInputs:
@@ -9169,11 +9168,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52cb02774dacfd84194e92a032ca504f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  language: 0
   beginningInstructionUI: {fileID: 1728552295}
   emotionMenu: {fileID: 1307524296}
   thoughtsUI: {fileID: 1290557867}
   bodySensUI: {fileID: 1687413140}
   actTendUI: {fileID: 240488419}
+  germanAudio:
+  - {fileID: 8300000, guid: 294edd88173441245ac9987c52b74dc4, type: 3}
+  - {fileID: 8300000, guid: ef48208b50695324a89c01050c2141f2, type: 3}
+  - {fileID: 8300000, guid: e84cbb598c2db53439204827df18681f, type: 3}
+  - {fileID: 8300000, guid: 7212f658fba4cc94088ba27c1a5379b5, type: 3}
+  - {fileID: 8300000, guid: 8f056f6bf85e2d440954b889bb3727c9, type: 3}
+  - {fileID: 8300000, guid: a450ad024667a174aa17eccaa9100a2a, type: 3}
+  - {fileID: 8300000, guid: 7aa3fbe1ee276424c9d79b99d96c7cb7, type: 3}
+  - {fileID: 8300000, guid: d3d9fb798398a3f45a7d77ea97ee83eb, type: 3}
+  - {fileID: 8300000, guid: 62304d661c8b9ca408c3a2a48d14eb1a, type: 3}
+  englishAudio: []
   transitionUI: {fileID: 237772103}
   notesUIPrefab: {fileID: 1041659063953223581, guid: 8fd764326d1a6754497f806423859945, type: 3}
 --- !u!4 &1471309371
