@@ -8,13 +8,6 @@ using System.Net.Security;
 
 public class UIManager : MonoBehaviour
 {
-    public enum Language // Create an enum to make a dropdown list in the editor
-    {
-        German,
-        English
-    }
-    public Language language = Language.German;
-
     [Header("Beginning")]
     [Tooltip("Game instruction")]
     public GameObject beginningInstructionUI;
@@ -29,11 +22,6 @@ public class UIManager : MonoBehaviour
     [Tooltip("UI to note down action tendencies")]
     public GameObject actTendUI;
 
-    public AudioClip[] germanAudio;
-    public AudioClip[] englishAudio;
-
-    private AudioClip[] audioClips;
-    private AudioSource audioSource;
 
     // Game flow variables 
     private bool emotionMenuFirstTime = true;
@@ -66,10 +54,6 @@ public class UIManager : MonoBehaviour
         thoughtsNotes = thoughtsUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         bodySensNotes = bodySensUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         actTendNotes = actTendUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
-
-        audioSource = Camera.main.GetComponent<AudioSource>();
-
-        if (language == Language.German) audioClips = germanAudio;
     }
 
    
@@ -77,8 +61,6 @@ public class UIManager : MonoBehaviour
    public void ShowBeginningInstruction()
     {
         beginningInstructionUI.SetActive(true);
-        audioSource.clip = audioClips[0];
-        audioSource.Play();
     }
 
 
@@ -92,13 +74,7 @@ public class UIManager : MonoBehaviour
 
     public void ShowEmotionMenu()
     {
-        emotionMenu.SetActive(true);
-        if (emotionMenuFirstTime)
-        {
-            audioSource.clip = audioClips[2];
-            audioSource.Play();
-        }
-        
+        emotionMenu.SetActive(true);    
     }
 
     public void HideEmotionMenu()

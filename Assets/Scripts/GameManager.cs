@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -7,9 +9,19 @@ using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
-    public float phase = 1;
+    public enum Language // Create an enum to make a dropdown list in the editor
+    {
+        German,
+        English
+    }
+
+    [Header("General")]
+    public Language language = Language.German;
+    public float phase = 0;
     public GameObject player;
     public InputActionMap playerInputs;  // TODO: put the bindings to a general map asset
+
+    [Header("Phase 2")]
     public Image emotionalView;
 
 
@@ -17,8 +29,18 @@ public class GameManager : MonoBehaviour
     private bool isMeditationRunning = false;
     private UIManager uiManager;
 
+    // Audio variables
+    [Header("Audio")]
+    public AudioClip[] embodimentAudio;
+    public AudioClip[] emotionMenuAudio;
+    public AudioClip[] integrationAudio;
+    public AudioClip[] emotionPrimingAudio;
+    private int audioLanguageIndex;
+    private AudioSource audioSource;
+
 
     // Phase 3 variables
+    [Header("Phase 3")]
     public GameObject ceiling;
     private GameObject neutralAvatar;
     private Vector3 neutralAvatarPosition;
@@ -37,6 +59,11 @@ public class GameManager : MonoBehaviour
         uiManager = FindFirstObjectByType<UIManager>();
         neutralAvatarPosition = new Vector3(-8.5f,5,0);
         emotionalView.gameObject.SetActive(false);
+
+        // Initialise audio variables
+        audioSource = Camera.main.GetComponent<AudioSource>();
+        if (language == Language.German) audioLanguageIndex = 0;
+        else if (language == Language.English) audioLanguageIndex = 1;
     }
 
     // Update is called once per frame
@@ -87,32 +114,49 @@ public class GameManager : MonoBehaviour
             player.transform.position = player.transform.position + new Vector3(0,2,0);
             player.transform.position += player.transform.forward * 0.4f;
             Debug.Log(" Position: " + avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position);
-            //Debug.Log("Actual Position: " + avatarCreater.avatars[i].transform.position);
 
             // Color the user's view in the current emotion for more immersion
             emotionalView.sprite = avatarCreater.emotionSprites[i];
 
-            // Slowly let the environment fade in after the meditation
-            emotionalView.gameObject.SetActive(true);
-            yield return StartCoroutine(VisionFadeIn(2f));
+            // Slowly let the environment fade in 
+            if (i == 0) // if this is the first avatar
+            {
+                //yield return StartCoroutine(VisionFadeIn(2f));
+                yield return StartCoroutine(EmotionPriming(4f, 2f));
+            }
+            else  // after the meditation
+            {
+                yield return StartCoroutine(EmotionPriming(4f, 2f));
+            }
+            
 
+            // Play embodiment meditation
+            audioSource.clip = embodimentAudio[audioLanguageIndex];
+            audioSource.Play();
+            yield return new WaitUntil(() => !audioSource.isPlaying);
 
             // Show emotion menu
             uiManager.ShowEmotionMenu();
 
-            // //
-            // User is reflecting on emotion
-            // //
+            // // // // // // // // // // // //
+            // User is reflecting on emotion //
+            // // // // // // // // // // // //
             
-            // Wait until user presses the "next" button on the emotion menu 
+            // Wait until user presses the "next avatar" button on the emotion menu 
             float currentPhase = phase;
             yield return new WaitUntil(() => currentPhase < phase);
             sideButtonCanceled = false;
-            
-            /// Send user to the meditation space
+
             // Hide emotion menu and store the user notes for this avatar/perspective
             uiManager.HideEmotionMenu();
             uiManager.StoreUserNotes(i);
+
+            // Play integration meditation 
+            audioSource.clip = integrationAudio[audioLanguageIndex];
+            audioSource.Play();
+            yield return new WaitUntil(() => !audioSource.isPlaying);
+            
+            /// Send user to the meditation space
             // Turn screen slowly black for a smoother transition
             yield return StartCoroutine(VisionFadeOut(2f));
             // Load meditation scene and wait for it to be loaded
@@ -148,6 +192,7 @@ public class GameManager : MonoBehaviour
 
     private IEnumerator VisionFadeIn(float fadeDuration=3f)
     {
+        // From black screen to greyish vision
         float elapsed = 0f;
         Color fadeColor = Color.black;
         emotionalView.gameObject.SetActive(true);
@@ -161,21 +206,20 @@ public class GameManager : MonoBehaviour
             yield return null;
         }
 
-        // Make the emotional view fade in too
+        // From greyish vision to emotionally colored vision
         elapsed = 0f;
 
-            while (elapsed < fadeDuration)
-            {
-                elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / fadeDuration);
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
 
-                // Interpolate between black and white
-                fadeColor = Color.Lerp(Color.black, Color.white, t);
-                fadeColor.a = 0.1f;
-                emotionalView.color = fadeColor;
-
-                yield return null;
-            }
+            // Interpolate between black and white
+            fadeColor = Color.Lerp(Color.black, Color.white, t);
+            fadeColor.a = 0.1f;
+            emotionalView.color = fadeColor;
+            yield return null;
+        }
 
     }
 
@@ -193,6 +237,54 @@ public class GameManager : MonoBehaviour
             emotionalView.color = fadeColor;
             yield return null;
         }
+    }
+
+    private IEnumerator EmotionPriming(float fadeDuration1=3f, float fadeDuration2=3f)
+    {
+        emotionalView.gameObject.SetActive(true);
+        Color c = emotionalView.color;
+
+        // Start with a fully black vision
+        c = Color.black;
+        c.a = 1f;
+        emotionalView.color = c;
+
+        // Wait for two seconds for the user to pause
+        yield return new WaitForSeconds(2f);
+
+        // Fade from black to emotional vision (alpha stays 1)
+        // while playing the "emotion-priming" meditation
+        audioSource.clip = emotionPrimingAudio[audioLanguageIndex];
+        audioSource.Play();
+        float elapsed = 0f;
+        while (elapsed < fadeDuration1)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration1);
+
+            // Fade color from black to emotional color
+            c = Color.Lerp(Color.black, Color.white, t);
+            c.a = 1f;
+            emotionalView.color = c;
+            yield return null;
+        }
+
+        // Wait until the meditation has finished
+        yield return new WaitUntil(() => !audioSource.isPlaying);
+        
+        // Let avatar room appear
+        elapsed = 0f;
+        while (elapsed < fadeDuration2)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration2);
+
+            c = emotionalView.color;
+            c.a = Mathf.Lerp(1, 0.1f, t);
+            emotionalView.color = c;
+            yield return null;
+        }
+
     }
 
     
