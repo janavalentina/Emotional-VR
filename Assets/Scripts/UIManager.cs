@@ -5,6 +5,7 @@ using System.IO;
 using UnityEngine;
 using System;
 using System.Net.Security;
+using System.Runtime.Versioning;
 
 public class UIManager : MonoBehaviour
 {
@@ -38,7 +39,17 @@ public class UIManager : MonoBehaviour
     [Tooltip("UI to conclude the current phase and explain the next phase")]
     public GameObject transitionUI;
     public GameObject notesUIPrefab;
+    public GameObject selfTalkUI;
+    private int selfTalkQuestionIndex = -1;
+    private int selfTalkAnswerIndex = 0;
 
+    public class SelfTalkQuestions
+    {
+        public string[] questions;
+        public string[][] answers;
+    }
+
+    public SelfTalkQuestions selfTalkQuestions;
 
     // Start is called before the first frame update
     void Start()
@@ -49,11 +60,15 @@ public class UIManager : MonoBehaviour
         bodySensUI.SetActive(false);
         actTendUI.SetActive(false);
         transitionUI.SetActive(false);
+        selfTalkUI.SetActive(false);
 
         emotionName = emotionMenu.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         thoughtsNotes = thoughtsUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         bodySensNotes = bodySensUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
         actTendNotes = actTendUI.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
+
+        TextAsset jsonFile = Resources.Load<TextAsset>("self-talk-questions-and-answers_german");
+        selfTalkQuestions = JsonUtility.FromJson<SelfTalkQuestions>(jsonFile.text);
     }
 
    
@@ -129,7 +144,6 @@ public class UIManager : MonoBehaviour
     }
 
 
-
     public void ShowTransitionUI()
     {
         transitionUI.SetActive(true);
@@ -172,6 +186,32 @@ public class UIManager : MonoBehaviour
             + "\n<b>Action Tendencies: </b>" + notesPerAvatar[i]["Action Tendencies"];
         }
     }
+
+
+    // This is called by the "question button" on the self-talk UI
+    public void ShowNewQuestion(TextMeshProUGUI questionText)
+    {
+        selfTalkQuestionIndex += 1;
+        questionText.text = selfTalkQuestions.questions[selfTalkQuestionIndex];   
+    }
+
+    // This is called by the "question button" on the self-talk UI
+    public void ResetAnswer(TextMeshProUGUI answerText)
+    {
+        answerText.text = "";
+        selfTalkAnswerIndex = 0;
+    }
+
+    // This is called by the "answer button" on the self-talk UI
+    public void ShowExampleAnswer(TextMeshProUGUI answerText)
+    {
+        if (selfTalkAnswerIndex >= selfTalkQuestions.answers[selfTalkQuestionIndex].Length) return;
+        answerText.text = selfTalkQuestions.answers[selfTalkQuestionIndex][selfTalkAnswerIndex];
+        selfTalkAnswerIndex += 1;
+    }
+
+
+    
 
 
     // When quitting the game, the user's notes are stored in a .txt file

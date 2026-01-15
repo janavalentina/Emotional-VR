@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class MeditationManager : MonoBehaviour
+public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsland
 {
-    public AudioClip[] meditationClips;
+    public AudioClip[] resetMeditationClips;
     public AudioSource[] backgroundAudioSources;
     public Transform meditationPosition;
     public Image visionFilter;
@@ -69,12 +69,12 @@ public class MeditationManager : MonoBehaviour
         }
     }
 
-    public IEnumerator StartMeditation(System.Action onComplete = null)
+    public IEnumerator StartMeditation(System.Action onComplete = null)  // TODO: rename to ResetMeditation
     {
         AudioSource audioSource = Camera.main.GetComponent<AudioSource>();
           
         // Opening line
-        audioSource.clip = meditationClips[0];
+        audioSource.clip = resetMeditationClips[0];
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
         yield return new WaitForSeconds(2f);
@@ -83,7 +83,7 @@ public class MeditationManager : MonoBehaviour
         StartCoroutine(VisionFade(true, 3f));
 
         // Visual grounding
-        audioSource.clip = meditationClips[1];
+        audioSource.clip = resetMeditationClips[1];
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
         yield return new WaitForSeconds(15f);
@@ -106,7 +106,7 @@ public class MeditationManager : MonoBehaviour
         yield return new WaitUntil(() => !audioSource.isPlaying);*/
         
         // Eye closure
-        audioSource.clip = meditationClips[5];
+        audioSource.clip = resetMeditationClips[5];
         audioSource.Play(); 
         StartCoroutine(VisionFade(false, 3));
         yield return new WaitUntil(() => !audioSource.isPlaying);
