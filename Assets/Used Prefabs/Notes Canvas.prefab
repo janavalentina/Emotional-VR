@@ -199,6 +199,7 @@ MonoBehaviour:
   maxDistance: 5
   uiDistance: 2
   inPlace: 1
+  adjustPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &85805046490972976
 MonoBehaviour:
   m_ObjectHideFlags: 0

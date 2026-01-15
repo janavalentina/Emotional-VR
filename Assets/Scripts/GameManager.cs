@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
     public AudioClip[] emotionMenuAudio;
     public AudioClip[] integrationAudio;
     public AudioClip[] emotionPrimingAudio;
+    public AudioClip[] lovingKindnessAudio;
     private int audioLanguageIndex;
     private AudioSource audioSource;
 
@@ -239,6 +240,23 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private IEnumerator SimpleVisionFadeIn(float fadeDuration=2f)
+    {
+        float elapsed = 0f;
+        Color fadeColor = Color.black;
+        emotionalView.gameObject.SetActive(true);
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / fadeDuration);
+            fadeColor.a = Mathf.Lerp(1, 0, t);
+            emotionalView.color = fadeColor;
+            yield return null;
+        }
+    }
+
+
     private IEnumerator EmotionPriming(float fadeDuration1=3f, float fadeDuration2=3f)
     {
         emotionalView.gameObject.SetActive(true);
@@ -287,6 +305,27 @@ public class GameManager : MonoBehaviour
 
     }
 
+    private IEnumerator LovingKindnessMeditation(System.Action onComplete = null)
+    {
+        // Let screen turn black
+        StartCoroutine(VisionFadeOut(2f));
+
+        // Play the loving kindness meditation audio in the current language
+        audioSource.clip = lovingKindnessAudio[audioLanguageIndex];
+        audioSource.Play();
+
+        // Place the player on top of the room
+        ceiling.SetActive(false); // Hide the ceiling 
+        player.transform.position = neutralAvatarPosition;
+        player.transform.LookAt(Vector3.zero);
+
+        // Wait until the meditation has finished
+        yield return new WaitUntil(() => !audioSource.isPlaying);
+
+        // Let vision get clear
+        SimpleVisionFadeIn();
+    }
+
     
     
 
@@ -308,16 +347,8 @@ public class GameManager : MonoBehaviour
         float currentPhase = phase;
         yield return new WaitUntil(() => currentPhase < phase);
 
-        // Hide the ceiling 
-        ceiling.SetActive(false);
-
-        // Embody user in the neutral avatar
-        //neutralAvatar = avatarCreater.neutralAvatar;
-        //neutralAvatar.transform.position = neutralAvatarPosition;
-        //neutralAvatar.transform.LookAt(Vector3.zero);
-        //neutralAvatar.SetActive(true);
-        player.transform.position = neutralAvatarPosition;
-        player.transform.LookAt(Vector3.zero);
+        // Start the loving kindness meditation
+        yield return StartCoroutine(LovingKindnessMeditation());
 
         // Let user notes appear
         uiManager.InstantiateNotesUIs(avatarCreater.seatPositions);
