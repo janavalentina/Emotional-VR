@@ -1851,7 +1851,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac4d03814671e2449bc0d6102cc92e2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  meditationClips:
+  resetMeditationClips:
   - {fileID: 8300000, guid: c959a2b672ef11449bb2949cadc51152, type: 3}
   - {fileID: 8300000, guid: e9d1eea06232b1540bed4dc7ee006c61, type: 3}
   - {fileID: 8300000, guid: ea43d1ffa9bdd8048b2f9713bc2994a6, type: 3}

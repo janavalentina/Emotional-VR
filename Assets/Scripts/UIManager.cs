@@ -40,13 +40,13 @@ public class UIManager : MonoBehaviour
     public GameObject transitionUI;
     public GameObject notesUIPrefab;
     public GameObject selfTalkUI;
-    private int selfTalkQuestionIndex = -1;
+    private int selfTalkQuestionIndex = 0;
     private int selfTalkAnswerIndex = 0;
 
     public class SelfTalkQuestions
     {
         public string[] questions;
-        public string[][] answers;
+        public string[] answers;
     }
 
     public SelfTalkQuestions selfTalkQuestions;
@@ -84,7 +84,6 @@ public class UIManager : MonoBehaviour
     public void OnClickFinishButton(GameObject gameObject)
     {
         gameObject.SetActive(false);
-        emotionMenu.SetActive(true);
     }
 
     public void ShowEmotionMenu()
@@ -188,6 +187,17 @@ public class UIManager : MonoBehaviour
     }
 
 
+
+    public void ShowSelfTalkUI()
+    {
+        selfTalkUI.SetActive(true);
+    }
+
+    public void HideSelfTalkUI()
+    {
+        selfTalkUI.SetActive(false);
+    }
+
     // This is called by the "question button" on the self-talk UI
     public void ShowNewQuestion(TextMeshProUGUI questionText)
     {
@@ -205,8 +215,9 @@ public class UIManager : MonoBehaviour
     // This is called by the "answer button" on the self-talk UI
     public void ShowExampleAnswer(TextMeshProUGUI answerText)
     {
-        if (selfTalkAnswerIndex >= selfTalkQuestions.answers[selfTalkQuestionIndex].Length) return;
-        answerText.text = selfTalkQuestions.answers[selfTalkQuestionIndex][selfTalkAnswerIndex];
+        //if (selfTalkAnswerIndex >= selfTalkQuestions.answers[selfTalkQuestionIndex].Count) return;
+        Debug.Log("answers: " + selfTalkQuestions.answers);
+        answerText.text = selfTalkQuestions.answers[selfTalkQuestionIndex];
         selfTalkAnswerIndex += 1;
     }
 
