@@ -146,7 +146,6 @@ public class GameManager : MonoBehaviour
             // Wait until user presses the "next avatar" button on the emotion menu 
             float currentPhase = phase;
             yield return new WaitUntil(() => currentPhase < phase);
-            sideButtonCanceled = false;
 
             // Hide emotion menu and store the user notes for this avatar/perspective
             uiManager.HideEmotionMenu();
@@ -314,16 +313,8 @@ public class GameManager : MonoBehaviour
         audioSource.clip = lovingKindnessAudio[audioLanguageIndex];
         audioSource.Play();
 
-        // Place the player on top of the room
-        ceiling.SetActive(false); // Hide the ceiling 
-        player.transform.position = neutralAvatarPosition;
-        player.transform.LookAt(Vector3.zero);
-
         // Wait until the meditation has finished
         yield return new WaitUntil(() => !audioSource.isPlaying);
-
-        // Let vision get clear
-        SimpleVisionFadeIn();
     }
 
     
@@ -336,10 +327,6 @@ public class GameManager : MonoBehaviour
         emotionalView.gameObject.SetActive(false);
         if(coroutinePhase2 != null) StopCoroutine(coroutinePhase2);
 
-        // Value assignment
-        bool sideButtonCanceled = false;
-        playerInputs["SideButtonPress"].canceled += ctx => sideButtonCanceled = true;
-
         // Show UI Field that prepares the user for the transition to phase 3
         uiManager.ShowTransitionUI();
 
@@ -348,20 +335,30 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => currentPhase < phase);
 
         // Start the loving kindness meditation
-        yield return StartCoroutine(LovingKindnessMeditation());
+       // yield return StartCoroutine(LovingKindnessMeditation());
+
+        // Place the player on top of the room
+        ceiling.SetActive(false); // Hide the ceiling 
+        player.transform.position = neutralAvatarPosition;
+        player.transform.LookAt(Vector3.zero);
+
+        // Let vision get clear
+        StartCoroutine(SimpleVisionFadeIn());
 
         // Let user notes appear
         uiManager.InstantiateNotesUIs(avatarCreater.seatPositions);
 
-        // Play a meditation?
+        // Show UI field to note down self-talk thoughts 
+        uiManager.ShowSelfTalkUI();
 
-        
+        // Wait until user presses the "Finish" button  
+        currentPhase = phase;
+        yield return new WaitUntil(() => currentPhase < phase);
 
-        // When user presses the side button, the floating animation starts 
-        yield return new WaitUntil(() => sideButtonCanceled);
-        sideButtonCanceled = false;
+        // Then start the floating animation
         float elapsed = 0f;
         float duration = 5f;
+
         float upwardSpeed = 1.5f;
 
         while (elapsed < duration)
