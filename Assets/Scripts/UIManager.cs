@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using System.IO;
 using UnityEngine;
+using UnityEngine.UIElements;
 using System;
 using System.Net.Security;
 using System.Runtime.Versioning;
@@ -174,6 +175,7 @@ public class UIManager : MonoBehaviour
         }
         // Debug end
 
+        /*
         for (int i = 0; i < positions.Length; i++)
         {
             GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 4, 0), Quaternion.identity);
@@ -183,6 +185,30 @@ public class UIManager : MonoBehaviour
             + "<b>Thoughts: </b>" + notesPerAvatar[i]["Thoughts"] 
             + "\n<b>Bodily Sensations: </b>" + notesPerAvatar[i]["Bodily Sensations"] 
             + "\n<b>Action Tendencies: </b>" + notesPerAvatar[i]["Action Tendencies"];
+        }*/
+
+
+        // Trial 
+        
+        for (int i = 0; i < positions.Length; i++)
+        {
+            GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 4, 0), Quaternion.identity);
+            var uiDocument = notesUI.GetComponent<UIDocument>();
+            
+            // Add the emotion name as header 
+            uiDocument.rootVisualElement.Add(new Label(notesPerAvatar[i]["Emotion Name"]));
+
+            // Create the first scroll view
+            var scrollView1 = new ScrollView(ScrollViewMode.Vertical);
+            scrollView1.style.width = 250;
+            scrollView1.style.height = 400;
+            // Add the title of the scroll view
+            scrollView1.Add(new Label("Thoughts: "));
+            // Add the content
+            scrollView1.Add(new Label(notesPerAvatar[i]["Thoughts"]));
+            // Add the scroll view
+            uiDocument.rootVisualElement.Add(scrollView1);
+
         }
     }
 
@@ -216,7 +242,6 @@ public class UIManager : MonoBehaviour
     public void ShowExampleAnswer(TextMeshProUGUI answerText)
     {
         //if (selfTalkAnswerIndex >= selfTalkQuestions.answers[selfTalkQuestionIndex].Count) return;
-        Debug.Log("answers: " + selfTalkQuestions.answers);
         answerText.text = selfTalkQuestions.answers[selfTalkQuestionIndex];
         selfTalkAnswerIndex += 1;
     }

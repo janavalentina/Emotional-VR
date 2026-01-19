@@ -1,0 +1,16 @@
+:root {
+}
+
+.header {
+    width: auto;
+    height: auto;
+    color: rgb(0, 0, 0);
+    font-size: 40px;
+}
+
+.header2 {
+    font-size: 30px;
+}
+
+.notes {
+}

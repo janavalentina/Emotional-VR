@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/UserNotesStyle.uss?fileID=7433441132597879392&amp;guid=7d2c7d84ed157a846ad862fac91cc423&amp;type=3#UserNotesStyle" />
+    <ui:VisualElement name="Container" style="flex-grow: 1; background-color: rgb(94, 81, 81);">
+        <ui:Label text="Emotion Name" name="Header" class="header" />
+        <ui:Label text="Thoughts" name="ThoughtsHeader" class="header2" />
+        <ui:Label text="Bodily Sensations" name="BodySensHeader" class="header2" />
+        <ui:Label text="Notes" name="BodySens" class="notes" />
+        <ui:Label text="Action Tendencies" name="ActTendHeader" class="header2" />
+        <ui:Label text="Notes" name="ActTend" class="notes" />
+        <ui:ScrollView>
+            <ui:Label text="&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;n&#10;&#10;n&#10;n&#10;nn&#10;nnn&#10;n&#10;&#10;n&#10;n" name="Thoughts" class="notes" />
+        </ui:ScrollView>
+    </ui:VisualElement>
+</ui:UXML>
