@@ -4,6 +4,7 @@ using TMPro;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UnityEngine.UI;
 using System;
 using System.Net.Security;
 using System.Runtime.Versioning;
@@ -189,25 +190,64 @@ public class UIManager : MonoBehaviour
 
 
         // Trial 
-        
+        // Load style sheets
+        StyleSheet uss = Resources.Load<StyleSheet>("UserNotesStyle");
+
         for (int i = 0; i < positions.Length; i++)
         {
             GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 4, 0), Quaternion.identity);
             var uiDocument = notesUI.GetComponent<UIDocument>();
             
             // Add the emotion name as header 
-            uiDocument.rootVisualElement.Add(new Label(notesPerAvatar[i]["Emotion Name"]));
+            uiDocument.rootVisualElement.styleSheets.Add(uss);
+            Label title = new Label(notesPerAvatar[i]["Emotion Name"]);
+            title.AddToClassList("title");
+            uiDocument.rootVisualElement.Add(title);
 
             // Create the first scroll view
             var scrollView1 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView1.style.width = 250;
-            scrollView1.style.height = 400;
+            scrollView1.style.width = 200;
+            scrollView1.style.height = 100;
             // Add the title of the scroll view
-            scrollView1.Add(new Label("Thoughts: "));
+            Label header1 = new Label("Thoughts: ");
+            header1.AddToClassList("header");
+            scrollView1.Add(header1);
             // Add the content
-            scrollView1.Add(new Label(notesPerAvatar[i]["Thoughts"]));
+            Label notes1 = new Label(notesPerAvatar[i]["Thoughts"]);
+            notes1.AddToClassList("notes");
+            scrollView1.Add(notes1);
             // Add the scroll view
             uiDocument.rootVisualElement.Add(scrollView1);
+
+            // Create the second scroll view
+            var scrollView2 = new ScrollView(ScrollViewMode.Vertical);
+            scrollView2.style.width = 200;
+            scrollView2.style.height = 100;
+            // Add the title of the scroll view
+            Label header2 = new Label("Bodily Sensations: ");
+            header2.AddToClassList("header");
+            scrollView2.Add(header2);
+            // Add the content
+            Label notes2 = new Label(notesPerAvatar[i]["Bodily Sensations"]);
+            notes2.AddToClassList("notes");
+            scrollView2.Add(notes2);
+            // Add the scroll view
+            uiDocument.rootVisualElement.Add(scrollView2);
+
+            // Create the third scroll view
+            var scrollView3 = new ScrollView(ScrollViewMode.Vertical);
+            scrollView3.style.width = 200;
+            scrollView3.style.height = 100;
+            // Add the title of the scroll view
+            Label header3 = new Label("Action Tendencies: ");
+            header3.AddToClassList("header");
+            scrollView3.Add(header3);
+            // Add the content
+            Label notes3 = new Label(notesPerAvatar[i]["Action Tendencies"]);
+            notes3.AddToClassList("notes");
+            scrollView3.Add(notes3);
+            // Add the scroll view
+            uiDocument.rootVisualElement.Add(scrollView3);
 
         }
     }
@@ -238,11 +278,27 @@ public class UIManager : MonoBehaviour
         selfTalkAnswerIndex = 0;
     }
 
+    public void ShowUseAnswerButton(GameObject button)
+    {
+        button.SetActive(true);
+    }
+
+    public void HideUseAnswerButton(GameObject button)
+    {
+        button.SetActive(false);
+    }
+
+    public void UseAnswer(TMP_InputField inputField)
+    {
+        inputField.text = inputField.text + selfTalkQuestions.answers[selfTalkQuestionIndex];
+    }
+
     // This is called by the "answer button" on the self-talk UI
     public void ShowExampleAnswer(TextMeshProUGUI answerText)
     {
         //if (selfTalkAnswerIndex >= selfTalkQuestions.answers[selfTalkQuestionIndex].Count) return;
         answerText.text = selfTalkQuestions.answers[selfTalkQuestionIndex];
+        if (selfTalkAnswerIndex == 0)
         selfTalkAnswerIndex += 1;
     }
 

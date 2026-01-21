@@ -42,7 +42,7 @@ public class GameManager : MonoBehaviour
 
     // Phase 3 variables
     [Header("Phase 3")]
-    public GameObject ceiling;
+    public GameObject[] toHide;
     private GameObject neutralAvatar;
     private Vector3 neutralAvatarPosition;
 
@@ -94,8 +94,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator Phase2()
     {
         // Value assignment
-        bool sideButtonCanceled = false;
-        playerInputs["SideButtonPress"].canceled += ctx => sideButtonCanceled = true;
+        //bool sideButtonCanceled = false;
+        //playerInputs["SideButtonPress"].canceled += ctx => sideButtonCanceled = true;
         uiManager.notesPerAvatar = new Dictionary<string, string>[avatarCreater.avatarCount];
 
 
@@ -114,7 +114,6 @@ public class GameManager : MonoBehaviour
             player.transform.LookAt(Vector3.zero);
             player.transform.position = player.transform.position + new Vector3(0,2,0);
             player.transform.position += player.transform.forward * 0.4f;
-            Debug.Log(" Position: " + avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position);
 
             // Color the user's view in the current emotion for more immersion
             emotionalView.sprite = avatarCreater.emotionSprites[i];
@@ -170,12 +169,13 @@ public class GameManager : MonoBehaviour
             isMeditationRunning = true;
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
             yield return new WaitUntil(() => !isMeditationRunning);
-            SceneManager.UnloadSceneAsync("Meditation Island");
+            // After the last meditation, do not unload the meditation island scene
+            if (i < avatarCreater.avatarCount -1) SceneManager.UnloadSceneAsync("Meditation Island");
         }
 
         
-        // Set user's position as the last avatar position
-        player.transform.position = avatarCreater.avatars[avatarCreater.avatarCount-1].GetComponentInChildren<FindMe>().transform.position;
+        // Place the user in the middle of the avatars
+        player.transform.position = Vector3.zero;
         player.transform.LookAt(Vector3.zero);
 
         // Slowly let the environment fade in after the meditation
@@ -338,9 +338,10 @@ public class GameManager : MonoBehaviour
        // yield return StartCoroutine(LovingKindnessMeditation());
 
         // Place the player on top of the room
-        ceiling.SetActive(false); // Hide the ceiling 
+        // Hide the ceiling and lights
+        foreach (var obj in toHide) obj.SetActive(false);
         player.transform.position = neutralAvatarPosition;
-        player.transform.LookAt(Vector3.zero);
+        player.transform.LookAt(Vector3.zero + new Vector3(0,5,0));
 
         // Let vision get clear
         StartCoroutine(SimpleVisionFadeIn());
