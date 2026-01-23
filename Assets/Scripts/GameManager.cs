@@ -343,6 +343,10 @@ public class GameManager : MonoBehaviour
         player.transform.position = neutralAvatarPosition;
         player.transform.LookAt(Vector3.zero + new Vector3(0,5,0));
 
+        // Let the sun cool down a bit, so it does not dazzle
+        Light sun = RenderSettings.sun;
+        sun.intensity = 0.75f;
+
         // Let vision get clear
         StartCoroutine(SimpleVisionFadeIn());
 

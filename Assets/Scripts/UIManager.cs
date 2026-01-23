@@ -169,9 +169,9 @@ public class UIManager : MonoBehaviour
             {
                 notesPerAvatar[j] = new Dictionary<string, string>();
                 notesPerAvatar[j]["Emotion Name"] = "debug name";
-                notesPerAvatar[j]["Thoughts"] = "debugThoughts";
-                notesPerAvatar[j]["Bodily Sensations"] = "debugBodSens";
-                notesPerAvatar[j]["Action Tendencies"] = "debugActTend";
+                notesPerAvatar[j]["Thoughts"] = "debugThoughts thouadjgfuzcbw ciazg fqiurtg  mp9uwtri2h qnpieut  mqpuerhiu2t qiutg aiufbqowarezvO:IEZV AOE(W&RV orzi wvbqbivzivtw34 uwetb eqp4u53 rtu)";
+                notesPerAvatar[j]["Bodily Sensations"] = "debugBodSens sopufgzwz4ern qfnpourtzqtn kfpwijr wrzthtq oirtj l.ofgib sezriqcbe2r öpghoe4p-5iz a.ew ru vr.tliz iworitzw öawoeti v iwerzuw-zi5u qret";
+                notesPerAvatar[j]["Action Tendencies"] = "debugActTend pag8zht,rwjäpq qzwetr j,tpojzm fnuwzq4z wo4z54qth wptouzh lweuiv wuetrvqoi34t  irzuvq-iv itzöqb ow4zzie auwetr   2 vtrzpq45iuz qizawurptu rtu";
             }
         }
         // Debug end
@@ -195,19 +195,19 @@ public class UIManager : MonoBehaviour
 
         for (int i = 0; i < positions.Length; i++)
         {
-            GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 4, 0), Quaternion.identity);
-            var uiDocument = notesUI.GetComponent<UIDocument>();
+            GameObject notesUI = Instantiate(notesUIPrefab, positions[i] + new Vector3(0, 2, 0), Quaternion.identity);
+            var uiDocument = notesUI.GetComponentInChildren<UIDocument>();
             
             // Add the emotion name as header 
             uiDocument.rootVisualElement.styleSheets.Add(uss);
+            uiDocument.rootVisualElement.AddToClassList("container");
             Label title = new Label(notesPerAvatar[i]["Emotion Name"]);
             title.AddToClassList("title");
             uiDocument.rootVisualElement.Add(title);
 
             // Create the first scroll view
             var scrollView1 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView1.style.width = 200;
-            scrollView1.style.height = 100;
+            scrollView1.AddToClassList("scrollview");
             // Add the title of the scroll view
             Label header1 = new Label("Thoughts: ");
             header1.AddToClassList("header");
@@ -221,8 +221,7 @@ public class UIManager : MonoBehaviour
 
             // Create the second scroll view
             var scrollView2 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView2.style.width = 200;
-            scrollView2.style.height = 100;
+            scrollView2.AddToClassList("scrollview");
             // Add the title of the scroll view
             Label header2 = new Label("Bodily Sensations: ");
             header2.AddToClassList("header");
@@ -236,8 +235,7 @@ public class UIManager : MonoBehaviour
 
             // Create the third scroll view
             var scrollView3 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView3.style.width = 200;
-            scrollView3.style.height = 100;
+            scrollView3.AddToClassList("scrollview");
             // Add the title of the scroll view
             Label header3 = new Label("Action Tendencies: ");
             header3.AddToClassList("header");
