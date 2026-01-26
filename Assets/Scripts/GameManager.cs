@@ -59,7 +59,7 @@ public class GameManager : MonoBehaviour
         avatarCreater.InstantiateAvatars();
         playerInputs.Enable();
         uiManager = FindFirstObjectByType<UIManager>();
-        neutralAvatarPosition = new Vector3(-8.5f,5,0);
+        neutralAvatarPosition = new Vector3(0,5,-8.5f);
         emotionalView.gameObject.SetActive(false);
 
         // Initialise audio variables
