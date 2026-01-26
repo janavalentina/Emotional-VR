@@ -42,6 +42,7 @@ public class GameManager : MonoBehaviour
 
     // Phase 3 variables
     [Header("Phase 3")]
+    public AudioClip[] letGoMeditationAudio;
     public GameObject[] toHide;
     private GameObject neutralAvatar;
     private Vector3 neutralAvatarPosition;
@@ -101,9 +102,7 @@ public class GameManager : MonoBehaviour
 
         // 1. User is placed in the middle of the avatars to have a quick overview 
         // of the different perspectives (emotions) they are going to take on
-        // TODO: (Once clicked on the side button of the controller, they are sent to the meditation space?)
-        //yield return new WaitUntil(() => sideButtonCanceled);
-        //sideButtonCanceled = false;
+        player.transform.position = Vector3.zero;
 
         // 2. Loop: The user is embodied in every avatar and sent to the meditation space afterwards
         for (int i = 0; i < avatarCreater.avatarCount; i++)
@@ -112,7 +111,7 @@ public class GameManager : MonoBehaviour
             // Set user's position as the current avatar position
             player.transform.position = avatarCreater.avatars[i].transform.position;    //avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position;
             player.transform.LookAt(Vector3.zero);
-            player.transform.position = player.transform.position + new Vector3(0,2,0);
+            player.transform.position = player.transform.position+ new Vector3(0,0.7f,0);
             player.transform.position += player.transform.forward * 0.4f;
 
             // Color the user's view in the current emotion for more immersion
@@ -175,10 +174,10 @@ public class GameManager : MonoBehaviour
 
         
         // Place the user in the middle of the avatars
-        player.transform.position = Vector3.zero;
-        player.transform.LookAt(Vector3.zero);
+        player.transform.position = Vector3.zero + new Vector3(0,1.5f,0);
 
         // Slowly let the environment fade in after the meditation
+        GameObject.Find("VisionFilterCanvasIsland").SetActive(false);
         emotionalView.sprite = null;
         emotionalView.gameObject.SetActive(true);
         yield return StartCoroutine(VisionFadeIn(2f));
@@ -335,7 +334,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => currentPhase < phase);
 
         // Start the loving kindness meditation
-       // yield return StartCoroutine(LovingKindnessMeditation());
+       // yield return StartCoroutine(LovingKindnessMeditation());  // Debug
 
         // Place the player on top of the room
         // Hide the ceiling and lights
@@ -360,13 +359,16 @@ public class GameManager : MonoBehaviour
         currentPhase = phase;
         yield return new WaitUntil(() => currentPhase < phase);
 
-        // Then start the floating animation
+        // Then start the floating animation and the "let go meditation"
         float elapsed = 0f;
         float duration = 5f;
+        float upwardSpeed = 0.1f;
 
-        float upwardSpeed = 1.5f;
+        // Play the meditation audio in the current language
+        audioSource.clip = letGoMeditationAudio[audioLanguageIndex];
+        audioSource.Play();
 
-        while (elapsed < duration)
+        while (audioSource.isPlaying) 
         {
             player.GetComponent<CharacterController>().Move(Vector3.up * upwardSpeed * Time.deltaTime);
             elapsed += Time.deltaTime;
