@@ -151,9 +151,10 @@ public class UIManager : MonoBehaviour
     }
 
 
-    public void HideTransitionUI()
+    public void HideTransitionUI(GameObject grab)
     {
         transitionUI.SetActive(false);
+        grab.SetActive(false);
     }
 
 

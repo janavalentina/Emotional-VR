@@ -218,7 +218,7 @@ public class AvatarCreater : MonoBehaviour
     // Calculate the positions of the avatars so that they are sitting evenly distributed in a circle
     private void CalculatePositions()
     {
-        float radius = 4f;
+        float radius = 2.5f;
         seatPositions = new Vector3[avatarCount];
 
         for (int i = 0; i < avatarCount; i++)
