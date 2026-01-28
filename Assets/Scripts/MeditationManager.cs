@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using Crest;
 
 public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsland
 {
     public AudioClip[] resetMeditationClips;
     public AudioSource[] backgroundAudioSources;
-    public Transform meditationPosition;
+    public Transform[] meditationPositions;
     public Image visionFilter;
     public Canvas visionFilterCanvas;
     [Tooltip("Objects that have to be deactivated, when this scene is loaded from another scene")]
@@ -18,6 +19,8 @@ public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsla
     public bool startMeditation = false;
     public bool stopMeditation = false;
     private IEnumerator meditationCoroutine;
+
+    public OceanRenderer oceanRenderer;
 
 
     void Start()
@@ -87,23 +90,23 @@ public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsla
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
         yield return new WaitForSeconds(15f);
-        /*
+        
         // Auditory grounding
-        audioSource.clip = meditationClips[2];
+        audioSource.clip = resetMeditationClips[2];
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
         yield return new WaitForSeconds(15f);
 
         // Breathing exercise
-        audioSource.clip = meditationClips[3];
+        audioSource.clip = resetMeditationClips[3];
         audioSource.Play();
         yield return new WaitUntil(() => !audioSource.isPlaying);
         yield return new WaitForSeconds(2f);
 
         // Closing transition
-        audioSource.clip = meditationClips[4];
+        audioSource.clip = resetMeditationClips[4];
         audioSource.Play();
-        yield return new WaitUntil(() => !audioSource.isPlaying);*/
+        yield return new WaitUntil(() => !audioSource.isPlaying);
         
         // Eye closure
         audioSource.clip = resetMeditationClips[5];

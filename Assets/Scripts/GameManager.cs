@@ -102,7 +102,7 @@ public class GameManager : MonoBehaviour
 
         // 1. User is placed in the middle of the avatars to have a quick overview 
         // of the different perspectives (emotions) they are going to take on
-        player.transform.position = Vector3.zero;
+        player.transform.position = Vector3.zero - new Vector3(0,-1.5f,0);
 
         // 2. Loop: The user is embodied in every avatar and sent to the meditation space afterwards
         for (int i = 0; i < avatarCreater.avatarCount; i++)
@@ -163,8 +163,8 @@ public class GameManager : MonoBehaviour
             emotionalView.gameObject.SetActive(false);
             // Start the meditation
             MeditationManager medManager = FindObjectOfType<MeditationManager>();
-            player.transform.position = medManager.meditationPosition.position + new Vector3(0,1,0);
-            player.transform.rotation = medManager.meditationPosition.rotation;
+            player.transform.position = medManager.meditationPositions[i].position + new Vector3(0,1,0);
+            player.transform.rotation = medManager.meditationPositions[i].rotation;
             isMeditationRunning = true;
             StartCoroutine(medManager.StartMeditation(() => isMeditationRunning = false));
             yield return new WaitUntil(() => !isMeditationRunning);
@@ -334,7 +334,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => currentPhase < phase);
 
         // Start the loving kindness meditation
-       // yield return StartCoroutine(LovingKindnessMeditation());  // Debug
+        //yield return StartCoroutine(LovingKindnessMeditation());  // Debug
 
         // Place the player on top of the room
         // Hide the ceiling and lights
@@ -348,6 +348,13 @@ public class GameManager : MonoBehaviour
 
         // Let vision get clear
         StartCoroutine(SimpleVisionFadeIn());
+
+        // Show Phase 3 Instruction UI
+        uiManager.ShowPhase3InstructionUI();
+
+        // Wait until user presses the start/go button 
+        currentPhase = phase;
+        yield return new WaitUntil(() => currentPhase < phase);
 
         // Let user notes appear
         uiManager.InstantiateNotesUIs(avatarCreater.seatPositions);
