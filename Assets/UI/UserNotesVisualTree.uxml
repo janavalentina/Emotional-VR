@@ -3,13 +3,10 @@
     <ui:VisualElement name="Container" class="container">
         <ui:Label text="Emotion Name" name="Header" class="title" />
         <ui:Label text="Thoughts" name="ThoughtsHeader" class="header2 header" />
-        <ui:ScrollView focusable="true" vertical-scroller-visibility="AlwaysVisible" class="scrollview">
-            <ui:Label text="&#10;n&#10;n&#10;n&#10;n&#10;n&#10;" name="Thoughts" class="notes" />
-        </ui:ScrollView>
+        <ui:Label text="Label" name="Thoughts" class="notes" />
         <ui:Label text="Bodily Sensations" name="BodySensHeader" class="header2 header" />
         <ui:Label text="Notes" name="BodySens" class="notes" />
         <ui:Label text="Action Tendencies" name="ActTendHeader" class="header2 header" />
         <ui:Label text="Notes" name="ActTend" class="notes" />
-        <ui:ScrollView />
     </ui:VisualElement>
 </ui:UXML>

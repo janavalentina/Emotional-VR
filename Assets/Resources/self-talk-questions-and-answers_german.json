@@ -1,12 +1,12 @@
 {
-    "questions": ["Wenn meine Lieblingsperson sich so fühlen würde, was würde ich ihr sagen wollen?", 
-                "Was fällt mir jetzt auf, was ich vorher nicht gesehen habe?",
+    "questions": ["Wenn meine Lieblingsperson das alles fühlen würde, was würde ich ihr sagen wollen?", 
+                "Was fällt mir aus dieser wohlwollenden Perspektive auf, was ich vorher nicht gesehen habe?",
                 "Gibt es eine freundlichere Art, das alles zu betrachten?",
                 "Welcher kleine nächste Schritt würde sich gerade unterstützend anfühlen?",
                 "Was könnte ich mir jetzt in Erinnerung rufen, das mir ein bisschen mehr Halt gibt?"],
-    "answers": ["Ich würde sagen, dass es okay ist, so zu fühlen.|Ich würde ihr sagen, dass sie ihr Bestes gibt.|Ich würde ihr sagen, dass sie nicht allein ist.|Ich würde sagen, dass es Sinn ergibt, dass das schwer ist.",
-                "Ich merke, dass ich sehr streng mit mir war.|Ich sehe, dass ich eigentlich viel geschafft habe.|Ich sehe die Situation mit etwas mehr Abstand.|Ich merke, dass meine Gefühle nachvollziehbar sind.",
-                "Vielleicht war ich gar nicht so schuld, wie ich dachte.|Vielleicht hätte jeder in dieser Situation so reagiert.|Vielleicht sagt dieser Moment nichts über meinen Wert aus.|Vielleicht gibt es eine Erklärung, die weniger hart ist.",
-                "Vielleicht einmal tief durchatmen.|Vielleicht mit jemandem reden, dem ich vertraue.|Vielleicht mir kurz eine Pause gönnen.|Vielleicht aufschreiben, was mir wichtig ist.",
-                "Ich habe schon andere schwierige Momente geschafft.|Ich muss nicht alles auf einmal lösen.|Es ist okay, langsam zu machen.|Ich darf fühlen, was ich fühle."]
+    "answers": ["Ich würde sagen, dass es okay ist, so zu fühlen. |Ich würde ihr sagen, dass sie ihr Bestes gibt. |Ich würde ihr sagen, dass sie nicht allein ist. |Ich würde sagen, dass es Sinn ergibt, dass das schwer ist.",
+                "Ich merke, dass ich sehr streng mit mir war. |Ich sehe, dass ich eigentlich viel geschafft habe. |Ich sehe die Situation mit etwas mehr Abstand. |Ich merke, dass meine Gefühle nachvollziehbar sind.",
+                "Vielleicht war ich gar nicht so schuld, wie ich dachte. |Vielleicht hätte jeder in dieser Situation so reagiert. |Vielleicht sagt dieser Moment nichts über meinen Wert aus. |Vielleicht gibt es eine Erklärung, die weniger hart ist.",
+                "Vielleicht einmal tief durchatmen. |Vielleicht mit jemandem reden, dem ich vertraue. |Vielleicht mir kurz eine Pause gönnen. |Vielleicht aufschreiben, was mir wichtig ist.",
+                "Ich habe schon andere schwierige Momente geschafft. |Ich muss nicht alles auf einmal lösen. |Es ist okay, langsam zu machen. |Ich darf fühlen, was ich fühle."]
 }

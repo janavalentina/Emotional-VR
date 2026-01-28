@@ -40,6 +40,7 @@ public class UIManager : MonoBehaviour
     [Header("Phase 3")]
     [Tooltip("UI to conclude the current phase and explain the next phase")]
     public GameObject transitionUI;
+    public GameObject phase3InstructionUI;
     public GameObject notesUIPrefab;
     public GameObject selfTalkUI;
     private int selfTalkQuestionIndex = 0;
@@ -62,6 +63,7 @@ public class UIManager : MonoBehaviour
         bodySensUI.SetActive(false);
         actTendUI.SetActive(false);
         transitionUI.SetActive(false);
+        phase3InstructionUI.SetActive(false);
         selfTalkUI.SetActive(false);
 
         emotionName = emotionMenu.transform.FindDeepChild("InputField (TMP)").GetComponent<TMP_InputField>();
@@ -150,12 +152,11 @@ public class UIManager : MonoBehaviour
         transitionUI.SetActive(true);
     }
 
-
-    public void HideTransitionUI(GameObject grab)
+    public void ShowPhase3InstructionUI()
     {
-        transitionUI.SetActive(false);
-        grab.SetActive(false);
+        phase3InstructionUI.SetActive(true);
     }
+
 
 
     // Is called in the beginning of Phase 3
@@ -206,19 +207,14 @@ public class UIManager : MonoBehaviour
             title.AddToClassList("title");
             uiDocument.rootVisualElement.Add(title);
 
-            // Create the first scroll view
-            var scrollView1 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView1.AddToClassList("scrollview");
-            // Add the title of the scroll view
+            // Add the header
             Label header1 = new Label("Thoughts: ");
             header1.AddToClassList("header");
-            scrollView1.Add(header1);
+            uiDocument.rootVisualElement.Add(header1);
             // Add the content
             Label notes1 = new Label(notesPerAvatar[i]["Thoughts"]);
             notes1.AddToClassList("notes");
-            scrollView1.Add(notes1);
-            // Add the scroll view
-            uiDocument.rootVisualElement.Add(scrollView1);
+            uiDocument.rootVisualElement.Add(notes1);
 
             // Create the second scroll view
             var scrollView2 = new ScrollView(ScrollViewMode.Vertical);
@@ -273,7 +269,7 @@ public class UIManager : MonoBehaviour
     // This is called by the "question button" on the self-talk UI
     public void ResetAnswer(TextMeshProUGUI answerText)
     {
-        answerText.text = "";
+        answerText.text = "Für Beispiel-Antworten klicke auf den Knopf ->";
         selfTalkAnswerIndex = 0;
     }
 
