@@ -8,6 +8,8 @@ using UnityEngine.UI;
 using System;
 using System.Net.Security;
 using System.Runtime.Versioning;
+using System.Xml;
+using System.Diagnostics.Tracing;
 
 public class UIManager : MonoBehaviour
 {
@@ -207,42 +209,62 @@ public class UIManager : MonoBehaviour
             title.AddToClassList("title");
             uiDocument.rootVisualElement.Add(title);
 
-            // Add the header
-            Label header1 = new Label("Thoughts: ");
+            // First emotional component
+            // Add the header 
+            Label header1 = new Label("Gedanken: ");
             header1.AddToClassList("header");
             uiDocument.rootVisualElement.Add(header1);
             // Add the content
             Label notes1 = new Label(notesPerAvatar[i]["Thoughts"]);
             notes1.AddToClassList("notes");
-            uiDocument.rootVisualElement.Add(notes1);
+            notes1.style.whiteSpace = WhiteSpace.Normal;
+            notes1.style.overflow = Overflow.Hidden;
+            notes1.style.unityOverflowClipBox = OverflowClipBox.ContentBox;
+            ScrollView scroll1 = new ScrollView();
+            scroll1.contentContainer.Add(notes1);
+            scroll1.verticalScrollerVisibility = ScrollerVisibility.Auto;
+            scroll1.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            scroll1.pickingMode = PickingMode.Position;
+            scroll1.RegisterCallback<PointerMoveEvent>(evt =>
+            {
+                if (evt.pressedButtons != 1) return; // Ray keeps trigger pressed
+                scroll1.scrollOffset += new Vector2(0, evt.deltaPosition.y * -1f);
+            });
+            uiDocument.rootVisualElement.Add(scroll1);
 
-            // Create the second scroll view
-            var scrollView2 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView2.AddToClassList("scrollview");
-            // Add the title of the scroll view
-            Label header2 = new Label("Bodily Sensations: ");
+            // Second emotional component
+            // Add the header
+            Label header2 = new Label("Körperliche Empfindungen: ");
             header2.AddToClassList("header");
-            scrollView2.Add(header2);
+            uiDocument.rootVisualElement.Add(header2);
             // Add the content
             Label notes2 = new Label(notesPerAvatar[i]["Bodily Sensations"]);
             notes2.AddToClassList("notes");
-            scrollView2.Add(notes2);
-            // Add the scroll view
-            uiDocument.rootVisualElement.Add(scrollView2);
+            notes2.style.whiteSpace = WhiteSpace.Normal;
+            notes2.style.overflow = Overflow.Hidden;
+            notes2.style.unityOverflowClipBox = OverflowClipBox.ContentBox;
+            ScrollView scroll2 = new ScrollView();
+            scroll2.contentContainer.Add(notes2);
+            scroll2.verticalScrollerVisibility = ScrollerVisibility.Auto;
+            scroll2.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            uiDocument.rootVisualElement.Add(scroll2);
 
-            // Create the third scroll view
-            var scrollView3 = new ScrollView(ScrollViewMode.Vertical);
-            scrollView3.AddToClassList("scrollview");
-            // Add the title of the scroll view
-            Label header3 = new Label("Action Tendencies: ");
+            // Third emotional component 
+            // Add the header
+            Label header3 = new Label("Handlungswünsche: ");
             header3.AddToClassList("header");
-            scrollView3.Add(header3);
+            uiDocument.rootVisualElement.Add(header3);
             // Add the content
             Label notes3 = new Label(notesPerAvatar[i]["Action Tendencies"]);
             notes3.AddToClassList("notes");
-            scrollView3.Add(notes3);
-            // Add the scroll view
-            uiDocument.rootVisualElement.Add(scrollView3);
+            notes3.style.whiteSpace = WhiteSpace.Normal;
+            notes3.style.overflow = Overflow.Hidden;
+            notes3.style.unityOverflowClipBox = OverflowClipBox.ContentBox;
+            ScrollView scroll3 = new ScrollView();
+            scroll3.contentContainer.Add(notes3);
+            scroll3.verticalScrollerVisibility = ScrollerVisibility.Auto;
+            scroll3.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            uiDocument.rootVisualElement.Add(scroll3);
 
         }
     }
@@ -262,8 +284,11 @@ public class UIManager : MonoBehaviour
     // This is called by the "question button" on the self-talk UI
     public void ShowNewQuestion(TextMeshProUGUI questionText)
     {
-        selfTalkQuestionIndex += 1;
-        questionText.text = selfTalkQuestions.questions[selfTalkQuestionIndex];   
+        if (selfTalkQuestionIndex < selfTalkQuestions.questions.Length)
+        {
+            selfTalkQuestionIndex += 1;
+            questionText.text = selfTalkQuestions.questions[selfTalkQuestionIndex];   
+        }
     }
 
     // This is called by the "question button" on the self-talk UI
@@ -294,10 +319,33 @@ public class UIManager : MonoBehaviour
         //if (selfTalkAnswerIndex >= selfTalkQuestions.answers[selfTalkQuestionIndex].Count) return;
         answerText.text = selfTalkQuestions.answers[selfTalkQuestionIndex];
         if (selfTalkAnswerIndex == 0)
-        selfTalkAnswerIndex += 1;
+            selfTalkAnswerIndex += 1;
     }
 
 
+    private void AdjustFontSize(Label label)
+    {    
+        if (label == null) return;    
+        float maxWidth = label.contentRect.width;    
+        float maxHeight = label.contentRect.height;    
+        int fontSize = 50; // Startwert    
+        label.style.fontSize = fontSize;    // Solange der Text zu groß ist → verkleinern    
+
+        while (fontSize > 1)    
+        {        
+            var textSize = label.MeasureTextSize(            
+                                    label.text,       
+                                    float.PositiveInfinity, 
+                                    VisualElement.MeasureMode.Undefined,            
+                                    float.PositiveInfinity,
+                                    VisualElement.MeasureMode.Undefined);  
+
+            if (textSize.x <= maxWidth && textSize.y <= maxHeight) break;  
+
+            fontSize--;        
+            label.style.fontSize = fontSize;    
+        }
+    }
     
 
 
