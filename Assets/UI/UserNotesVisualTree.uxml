@@ -1,6 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/Resources/UserNotesStyle.uss?fileID=7433441132597879392&amp;guid=7d2c7d84ed157a846ad862fac91cc423&amp;type=3#UserNotesStyle" />
-    <ui:VisualElement name="Container" class="container">
+    <ui:VisualElement name="Container" class="container" style="flex-basis: 100%; align-self: stretch; align-items: center;">
         <ui:Label text="Emotion Name" name="Header" class="title" />
         <ui:Label text="Thoughts" name="ThoughtsHeader" class="header2 header" />
         <ui:Label text="Label" name="Thoughts" class="notes" />
