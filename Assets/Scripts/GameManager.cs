@@ -334,7 +334,7 @@ public class GameManager : MonoBehaviour
         yield return new WaitUntil(() => currentPhase < phase);
 
         // Start the loving kindness meditation
-        //yield return StartCoroutine(LovingKindnessMeditation());  // Debug
+        yield return StartCoroutine(LovingKindnessMeditation());  
 
         // Place the player on top of the room
         // Hide the ceiling and lights

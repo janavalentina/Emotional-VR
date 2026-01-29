@@ -2111,10 +2111,10 @@ MonoBehaviour:
   - {fileID: 220409754}
   - {fileID: 63571717}
   meditationPositions:
-  - {fileID: 985138628}
-  - {fileID: 404719354}
-  - {fileID: 1593317420}
   - {fileID: 1338704978}
+  - {fileID: 1593317420}
+  - {fileID: 404719354}
+  - {fileID: 985138628}
   visionFilter: {fileID: 693057596}
   visionFilterCanvas: {fileID: 362220620}
   objectsToActivate: {fileID: 16871873}
