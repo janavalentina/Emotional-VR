@@ -1374,7 +1374,7 @@ MonoBehaviour:
   emotionPrimingAudio:
   - {fileID: 8300000, guid: d3d9fb798398a3f45a7d77ea97ee83eb, type: 3}
   lovingKindnessAudio:
-  - {fileID: 8300000, guid: 1d022850d3e5ce4468ea141160884d67, type: 3}
+  - {fileID: 8300000, guid: fd072e24c8393f7469cc7c192dcc7b5f, type: 3}
   letGoMeditationAudio:
   - {fileID: 8300000, guid: 61678a144dd03b842adb065dff5d0669, type: 3}
   toHide:
@@ -9764,7 +9764,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 62304d661c8b9ca408c3a2a48d14eb1a, type: 3}
+  m_Resource: {fileID: 8300000, guid: 488fdf2f9d62f8942b49419fe4bc5117, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
