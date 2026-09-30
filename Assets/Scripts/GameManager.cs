@@ -111,7 +111,7 @@ public class GameManager : MonoBehaviour
             // Set user's position as the current avatar position
             player.transform.position = avatarCreater.avatars[i].transform.position;    //avatarCreater.avatars[i].GetComponentInChildren<FindMe>().transform.position;
             player.transform.LookAt(Vector3.zero);
-            player.transform.position = player.transform.position+ new Vector3(0,0.7f,0);
+            player.transform.position = player.transform.position+ new Vector3(0,2f,0);
             player.transform.position += player.transform.forward * 0.4f;
 
             // Color the user's view in the current emotion for more immersion

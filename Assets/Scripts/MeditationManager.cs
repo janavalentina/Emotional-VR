@@ -14,14 +14,14 @@ public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsla
     public Canvas visionFilterCanvas;
     [Tooltip("Objects that have to be deactivated, when this scene is loaded from another scene")]
     public GameObject objectsToActivate;
+    public GameObject player;
 
     [Header("For debugging purposes only")]
     public bool startMeditation = false;
     public bool stopMeditation = false;
     private IEnumerator meditationCoroutine;
 
-    public OceanRenderer oceanRenderer;
-
+   
 
     void Start()
     {
@@ -34,6 +34,8 @@ public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsla
         if (SceneManager.sceneCount == 1)
         {
             objectsToActivate.SetActive(true);
+            player.transform.position = meditationPositions[0].position;
+            player.transform.rotation = meditationPositions[0].rotation;
             // Start the meditation immediately
             StartCoroutine(StartMeditation());
         }
@@ -124,12 +126,13 @@ public class MeditationManager : MonoBehaviour // TODO: rename to MeditationIsla
     private IEnumerator AudioFadeIn(AudioSource audioSource)
     {
         float elapsed = 0f;
-        float fadeDuration = 3f;
+        float fadeDuration = 20f;
+        float volume = 1f;
 
         while (elapsed < fadeDuration)
         {
             elapsed += Time.deltaTime;
-            audioSource.volume = Mathf.Clamp(elapsed / fadeDuration, 0, 0.5f);
+            audioSource.volume = Mathf.Clamp(elapsed / fadeDuration, 0, volume);
             yield return null;
         }
         yield return null;
