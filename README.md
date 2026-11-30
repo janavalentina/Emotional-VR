@@ -22,10 +22,25 @@ including a reduction in negative affect (PANAS d = -0.71) and acute increases i
 emotion regulation competencies (SEK-27), particularly in acceptance, resilience, and active 
 regulation (+0.83 each). Furthermore, participants reported high post-intervention 
 self-compassion (VAS M = 74.63) and moderate emotional detachment (M = 48.13).
+<br><br>
+<br><br>
 
-<img width="1080" height="1920" alt="Peace" src="https://github.com/user-attachments/assets/dd00e965-be59-4e46-b89f-8f25ec2d5762" />
-Figure 1. Creative design phase with OpenBrush in Phase 1.
-<img width="1420" height="1000" alt="Avatar interaction" src="https://github.com/user-attachments/assets/62de1a52-7cc3-43d3-92cd-a73f7b46cbe2" />
-Figure 2. Avatar Interaction in Phase 2.
-<img width="1919" height="1079" alt="Meditation island" src="https://github.com/user-attachments/assets/53846f1f-1793-4dbb-a599-84b3bb324372" />
-Figure 3. The meditation environment.
+<p align="center">
+  <img width="270" height="480" alt="Peace" src="https://github.com/user-attachments/assets/dd00e965-be59-4e46-b89f-8f25ec2d5762" />  <br>
+  <em>Figure 1. Creative design phase with OpenBrush in Phase 1.</em>
+</p>
+<br><br>
+<p align="center">
+  <img width="355" height="250" alt="Avatar interaction" src="https://github.com/user-attachments/assets/62de1a52-7cc3-43d3-92cd-a73f7b46cbe2" />
+  <br>
+  <em>Figure 2. Avatar Interaction in Phase 2.</em>
+</p>
+<br><br>
+<p align="center">
+  <img width="480" height="270" alt="Meditation island" src="https://github.com/user-attachments/assets/53846f1f-1793-4dbb-a599-84b3bb324372" />
+  <br>
+  <em>Figure 3. The meditation environment.</em>
+</p>
+
+
+
